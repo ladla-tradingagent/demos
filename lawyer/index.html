@@ -3,287 +3,500 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advocate — Legal Consultation</title>
+<title>Advocate · Legal Consultation</title>
+<meta name="description" content="Family, property, civil and criminal matters. Book a confidential consultation in office, online or by phone.">
+<meta property="og:title" content="Book a confidential legal consultation">
+<meta property="og:description" content="Family, property, civil and criminal matters. In office, online or by phone, confirmed on WhatsApp.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1783523206220-58088a2c1f81?w=1200&h=630&fit=crop&q=80">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1a2e'/%3E%3Cpath d='M32 14v34M20 48h24M14 24h36M18 24l-6 12a6 6 0 0 0 12 0zM46 24l-6 12a6 6 0 0 0 12 0z' stroke='%23c19a5b' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f6f5f1; --card:#fff; --ink:#151c2b; --muted:#5d6475;
-    --brand:#1d2a44; --brand-2:#e9ecf3; --gold:#a8843f; --line:#e2e0d8; --radius:16px;
+    --navy:#0f1a2e; --navy-2:#17243d; --navy-3:#22314f; --ivory:#f7f4ec; --paper:#fffdf9; --ink:#141b29; --muted:#5d6575;
+    --brass:#c19a5b; --brass-2:#a8823f; --line:#e4dfd2;
+    --serif:"Playfair Display",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  .serif{font-family:Georgia,"Times New Roman",serif}
-  .demo-bar{background:#0d1320;color:#eef0f5;text-align:center;font-size:13px;padding:7px 12px}
-  .demo-bar b{color:#e2c27f}
-  header{position:sticky;top:0;z-index:10;background:var(--brand);color:#fff}
-  .nav{display:flex;justify-content:space-between;align-items:center;height:70px}
-  .logo{display:flex;align-items:center;gap:12px}
-  .seal{width:40px;height:40px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-weight:700}
-  .logo b{display:block;font-family:Georgia,serif;font-size:18px;line-height:1.1}
-  .logo small{color:#aeb6c8;font-size:12px;letter-spacing:1px;text-transform:uppercase}
-  .nav-links{display:flex;gap:26px;font-size:15px;color:#c9cfdc}
-  .nav-links a{text-decoration:none;color:inherit}
-  .btn{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:13px 24px;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
-  .btn:hover{background:#8f6f33;transform:translateY(-1px)}
-  .btn.ghost{background:transparent;border:1.5px solid #fff;color:#fff}
-  .btn.dark{background:var(--brand)}
-  .btn.wa{background:#1fa855}
-  .hero{background:linear-gradient(135deg,#1d2a44 0%,#26375a 60%,#2d4068 100%);color:#fff;padding:84px 0 92px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-60px;top:40px;width:420px;height:420px;border:1px solid rgba(168,132,63,.35);border-radius:50%}
-  .hero::before{content:"";position:absolute;right:30px;top:130px;width:240px;height:240px;border:1px solid rgba(168,132,63,.25);border-radius:50%}
-  .eyebrow{color:#e2c27f;letter-spacing:2px;text-transform:uppercase;font-size:13px;font-weight:600}
-  h1{font-family:Georgia,"Times New Roman",serif;font-size:50px;line-height:1.1;margin:14px 0 18px;max-width:700px;font-weight:700}
-  .lead{font-size:18px;color:#cdd3e0;max-width:580px}
-  .actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;position:relative;z-index:1}
-  .facts{display:flex;gap:40px;margin-top:44px;flex-wrap:wrap;position:relative;z-index:1}
-  .facts div{border-left:2px solid var(--gold);padding-left:14px;color:#cdd3e0;font-size:14px}
-  .facts b{display:block;color:#fff;font-size:20px;font-family:Georgia,serif}
-  section{padding:76px 0}
-  h2{font-family:Georgia,"Times New Roman",serif;font-size:36px;margin:0 0 8px}
-  .sub{color:var(--muted);margin:0 0 36px;max-width:620px}
-  .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .area{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;border-top:3px solid var(--gold)}
-  .area h3{margin:0 0 8px;font-size:18px;font-family:Georgia,serif}
-  .area p{margin:0;color:var(--muted);font-size:14.5px}
-  .area ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
-  .process{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:n}
-  .pstep{counter-increment:n;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .pstep::before{content:"0" counter(n);font-family:Georgia,serif;font-size:30px;color:var(--gold);display:block;margin-bottom:6px}
-  .pstep b{display:block;margin-bottom:4px}
-  .pstep span{color:var(--muted);font-size:15px}
-  .book{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px}
-  .lbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:18px 0 8px}
-  .lbl:first-child{margin-top:0}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .demo-bar{background:#070d18;color:#c3cad8;text-align:center;font-size:12.5px;padding:6px 12px}
+  .demo-bar b{color:var(--brass);font-weight:600}
+
+  header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;transition:box-shadow .25s}
+  header.scrolled{box-shadow:0 12px 30px -18px rgba(0,0,0,.7)}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:78px;gap:20px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .seal{width:44px;height:44px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;color:var(--brass)}
+  .brand b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.1}
+  .brand small{color:#9ea8bd;font-size:11.5px;letter-spacing:2px;text-transform:uppercase}
+  .links{display:flex;gap:30px;font-size:14.5px;color:#c3cad8}
+  .links a{text-decoration:none;transition:color .2s}
+  .links a:hover{color:var(--brass)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--brass);color:var(--navy);text-decoration:none;border:0;border-radius:6px;padding:14px 24px;font:600 15px var(--sans);cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+  .btn:hover{background:#d0ab6e;transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(193,154,91,.8)}
+  .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+  .btn.ghost:hover{background:rgba(255,255,255,.08)}
+  .btn.navy{background:var(--navy);color:#fff}
+  .btn.navy:hover{background:var(--navy-3)}
+  .btn.wa{background:#1fa855;color:#fff}
+  .btn svg{width:18px;height:18px}
+  .burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
+  .burger span{display:block;width:22px;height:2px;background:#fff;margin:5px 0}
+
+  /* hero */
+  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:640px}
+  .hero-copy{padding:90px 60px 90px 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:var(--brass)}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--brass)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.08;margin:20px 0 20px;letter-spacing:-.5px}
+  h1 i{color:var(--brass)}
+  .hero p.lead{font-size:18px;color:#c3cad8;max-width:520px;margin:0}
+  .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+  .facts{display:grid;grid-template-columns:repeat(3,auto);gap:36px;margin-top:52px;justify-content:start}
+  .facts b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:#fff;line-height:1.1}
+  .facts small{color:#9ea8bd;font-size:13px}
+  .hero-photo{position:relative;margin-right:calc((100vw - min(1180px,100vw))/-2 - 24px)}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(15,26,46,.25) 35%,rgba(15,26,46,.1));z-index:1}
+  .hero-card{position:absolute;left:40px;bottom:46px;z-index:2;background:rgba(15,26,46,.78);backdrop-filter:blur(10px);border:1px solid rgba(193,154,91,.4);border-radius:12px;padding:18px 22px;max-width:300px}
+  .hero-card small{color:var(--brass);font-size:11.5px;letter-spacing:2px;text-transform:uppercase}
+  .hero-card b{display:block;font-size:16px;margin:4px 0}
+  .hero-card span{color:#c3cad8;font-size:13.5px}
+  .g-badge{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 14px;font-size:14px;width:max-content}
+  .g-badge .stars{color:#f4b400;letter-spacing:1px}
+
+  .strip{background:var(--navy-2);color:#c3cad8;border-top:1px solid rgba(255,255,255,.06)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .strip div{padding:24px 22px;border-right:1px solid rgba(255,255,255,.07);display:flex;gap:14px;align-items:center;font-size:14.5px}
+  .strip div:last-child{border-right:0}
+  .strip svg{flex:none;width:26px;height:26px;color:var(--brass)}
+  .strip b{display:block;color:#fff;font-weight:600}
+
+  section{padding:104px 0}
+  .kicker{font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:var(--brass-2);font-weight:600}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,46px);line-height:1.12;margin:12px 0 14px;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:17px;max-width:620px;margin:0 0 50px}
+
+  .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--paper)}
+  .area{padding:36px 32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .3s}
+  .area:nth-child(3n){border-right:0}
+  .area:nth-last-child(-n+3){border-bottom:0}
+  .area::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--brass);transition:width .4s}
+  .area:hover{background:#fff}
+  .area:hover::before{width:100%}
+  .area .ic{width:50px;height:50px;border-radius:10px;background:var(--navy);display:grid;place-items:center;color:var(--brass);margin-bottom:22px}
+  .area .ic svg{width:24px;height:24px}
+  .area h3{font-family:var(--serif);font-weight:500;font-size:23px;margin:0 0 10px}
+  .area p{color:var(--muted);font-size:15px;margin:0 0 14px}
+  .area ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+  .area li{font-size:12.5px;background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink)}
+
+  .chambers{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .ch-photo{position:relative}
+  .ch-photo img{border-radius:10px;aspect-ratio:4/4.6;object-fit:cover;width:100%}
+  .ch-photo .quote{position:absolute;right:-30px;bottom:40px;background:var(--navy);color:#fff;padding:26px 28px;border-radius:10px;max-width:300px;font-family:var(--serif);font-size:19px;font-style:italic;line-height:1.45;border-left:3px solid var(--brass)}
+  .why{display:grid;gap:22px;margin-top:10px}
+  .why div{display:grid;grid-template-columns:44px 1fr;gap:16px}
+  .why .n{width:44px;height:44px;border-radius:50%;border:1px solid var(--brass);display:grid;place-items:center;font-family:var(--serif);color:var(--brass-2);font-size:18px}
+  .why b{display:block;font-size:17px;margin-bottom:2px}
+  .why span{color:var(--muted);font-size:15px}
+
+  .process{background:var(--navy);color:#fff}
+  .process h2{color:#fff}
+  .process .sub{color:#c3cad8}
+  .p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+  .p-step{border-top:1px solid rgba(193,154,91,.5);padding-top:26px;counter-increment:s}
+  .p-step::before{content:"0" counter(s);font-family:var(--serif);font-size:42px;color:var(--brass);display:block;line-height:1;margin-bottom:16px}
+  .p-step b{display:block;font-size:17px;margin-bottom:6px}
+  .p-step span{color:#aab3c6;font-size:15px}
+
+  .book{display:grid;grid-template-columns:1.2fr .8fr;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(15,26,46,.45)}
+  .b-form{padding:44px}
+  .lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin:22px 0 10px}
+  .lbl:first-of-type{margin-top:0}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .seg button{border:1px solid var(--line);background:var(--ivory);border-radius:10px;padding:14px 12px;text-align:left;cursor:pointer;font:500 14.5px var(--sans);color:var(--ink);transition:all .18s}
+  .seg button small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+  .seg button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+  .seg button.on small{color:var(--brass)}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;cursor:pointer;font-size:14px;font-family:inherit;color:var(--ink);text-align:center}
-  .chip small{display:block;color:var(--muted);font-size:12px}
-  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-  .chip.on small{color:#c9cfdc}
+  .chip{border:1px solid var(--line);background:var(--ivory);border-radius:8px;padding:9px 13px;cursor:pointer;font:500 14px var(--sans);color:var(--ink);text-align:center;min-width:70px;transition:all .18s}
+  .chip small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+  .chip:hover{border-color:var(--navy)}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip.on small{color:var(--brass)}
   .chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-  input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;margin-bottom:10px}
-  textarea{min-height:90px;resize:vertical}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
-  .summary{background:var(--brand-2);border-radius:16px;padding:22px}
-  .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #c8cede;font-size:15px}
-  .row span:first-child{color:var(--muted)}
-  .row span:last-child{text-align:right}
-  .err{color:#b23a3a;font-size:14px;min-height:20px;margin:8px 0}
-  .done{display:none;text-align:center}
-  .done .tick{width:60px;height:60px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;font-size:30px;margin:6px auto 12px}
-  .fees{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .fee-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center}
-  .fee-card.pop{border:2px solid var(--gold)}
-  .fee-card .amt{font-family:Georgia,serif;font-size:30px;color:var(--brand);margin:8px 0}
-  .fee-card p{color:var(--muted);font-size:14.5px;margin:0}
-  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
-  .faq summary{font-weight:600;cursor:pointer}
-  .faq p{color:var(--muted);margin:10px 0 0}
-  .disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
-  footer{background:#0d1320;color:#aeb6c8;padding:40px 0;font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  .float-wa{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;text-decoration:none;font-size:26px;box-shadow:0 10px 25px -8px rgba(0,0,0,.4);z-index:20}
-  @media (max-width:900px){
+  .b-form select,.b-form input,.b-form textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:8px;font:15px var(--sans);background:#fff}
+  .b-form textarea{min-height:92px;resize:vertical;margin-top:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .b-form select:focus,.b-form input:focus,.b-form textarea:focus{outline:none;border-color:var(--navy)}
+  .b-side{background:var(--navy);color:#fff;padding:44px;display:flex;flex-direction:column}
+  .b-side h3{font-family:var(--serif);font-weight:500;font-size:26px;margin:0 0 18px}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+  .row span:first-child{color:#9ea8bd}
+  .row span:last-child{text-align:right;font-weight:500}
+  .err{color:#f2a38e;font-size:14px;min-height:22px;margin:12px 0 6px}
+  .b-side .btn{justify-content:center;width:100%}
+  .priv{display:flex;gap:8px;color:#9ea8bd;font-size:13px;margin-top:14px}
+  .done{display:none;text-align:center;margin:auto 0}
+  .done .tick{width:62px;height:62px;border-radius:50%;background:#1fa855;display:grid;place-items:center;margin:0 auto 16px}
+  .done p{color:#c3cad8}
+
+  .fees{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .fee{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:32px}
+  .fee.pop{border:1px solid var(--brass);box-shadow:0 30px 60px -40px rgba(193,154,91,.8);position:relative}
+  .fee.pop::after{content:"Most chosen";position:absolute;top:-12px;left:32px;background:var(--brass);color:var(--navy);font-size:11.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+  .fee h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:0}
+  .fee .amt{font-family:var(--serif);font-size:38px;margin:14px 0 4px}
+  .fee .amt small{font-family:var(--sans);font-size:14px;color:var(--muted)}
+  .fee p{color:var(--muted);font-size:14.5px;margin:0}
+  .fee ul{padding-left:18px;color:var(--muted);font-size:14.5px;margin:16px 0 0}
+
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .rev{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:30px;display:flex;flex-direction:column}
+  .rev .q{font-family:var(--serif);font-size:56px;line-height:.6;color:var(--brass)}
+  .rev p{font-size:16px;line-height:1.6;flex:1;margin:12px 0 20px}
+  .rev .who{display:flex;justify-content:space-between;align-items:center;font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+  .rev .who small{display:block;color:var(--muted)}
+  .tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 7px}
+
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{font-weight:600;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--brass-2);font-size:22px;line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin:10px 0 0}
+  .office{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .office iframe{width:100%;height:280px;border:0;display:block;filter:grayscale(.3)}
+  .office .info{padding:24px 26px}
+  .office .info p{margin:6px 0;color:var(--muted);font-size:15px}
+  .office .info b{color:var(--ink)}
+  .disclaimer{font-size:13px;color:var(--muted);margin-top:26px;padding:16px 18px;border:1px dashed var(--line);border-radius:8px}
+
+  footer{background:#0a1222;color:#9ea8bd;padding:60px 0 28px;font-size:14.5px}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer h4{color:#fff;font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 12px}
+  footer a{text-decoration:none}
+  .f-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+  .float-wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);z-index:60;transition:transform .2s}
+  .float-wa:hover{transform:scale(1.08)}
+  .float-wa svg{width:30px;height:30px}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1000px){
+    .hero-grid,.chambers,.book,.faq-grid{grid-template-columns:1fr}
+    .hero-copy{padding:70px 0 50px}
+    .hero-photo{margin:0 -24px;min-height:340px}
+    .hero-photo::before{background:linear-gradient(180deg,var(--navy) 0%,rgba(15,26,46,.2) 40%)}
+    .strip .wrap{grid-template-columns:1fr 1fr}
     .areas{grid-template-columns:1fr 1fr}
-    .process,.fees,.book{grid-template-columns:1fr}
-    h1{font-size:36px}
-    .nav-links{display:none}
+    .area{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+    .p-grid,.fees,.reviews{grid-template-columns:1fr 1fr}
+    .ch-photo .quote{right:12px}
+    .links{display:none}
+    .nav .btn{display:none}
+    .burger{display:block}
+    .links.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);padding:6px 24px 18px}
+    .links.open a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
   }
-  @media (max-width:560px){ .areas{grid-template-columns:1fr} }
+  @media (max-width:640px){
+    section{padding:76px 0}
+    .areas,.p-grid,.fees,.reviews,.f-grid,.seg,.two,.strip .wrap{grid-template-columns:1fr}
+    .facts{grid-template-columns:1fr 1fr;gap:18px 24px}
+    .facts b{font-size:22px}
+    .b-form,.b-side{padding:28px 22px}
+    .hero-card{left:16px;right:16px;bottom:20px}
+  }
+  @media (max-width:640px){ .demo-bar b, .demo-bar .sep{display:none} }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<div class="demo-bar">This is a <b>sample website</b> made to show how your practice could look online — <span id="demoFor"></span></div>
+<div class="demo-bar">Sample website, <span id="demoFor">designed as a preview</span><span class="sep"> · </span><b>your own details, photos and fees go here</b></div>
 
-<header>
+<header id="hdr">
   <div class="wrap nav">
-    <div class="logo"><div class="seal" id="initials">AR</div><div><b class="advName">Ahmed Raza</b><small>Advocate High Court</small></div></div>
-    <nav class="nav-links"><a href="#areas">Practice areas</a><a href="#process">How it works</a><a href="#fees">Fees</a><a href="#faq">FAQ</a></nav>
+    <a class="brand" href="#">
+      <span class="seal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M7 21h10M4 7h16M6 7l-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>
+      <span><b class="nm">Ahmed Raza</b><small>Advocate · Law Chambers</small></span>
+    </a>
+    <nav class="links" id="links"><a href="#practice">Practice areas</a><a href="#chambers">Chambers</a><a href="#process">How it works</a><a href="#fees">Fees</a><a href="#faq">FAQ</a></nav>
     <a href="#book" class="btn">Book consultation</a>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main>
-  <div class="hero">
-    <div class="wrap">
-      <div class="eyebrow"><span class="advName">Ahmed Raza</span> · Law Chambers · <span class="city">Islamabad</span></div>
-      <h1>Clear legal advice, when you need it most.</h1>
-      <p class="lead">Family, property, civil and criminal matters. Book a private consultation in office or online, and get straightforward guidance on your options.</p>
-      <div class="actions">
-        <a href="#book" class="btn">Book a consultation</a>
-        <a href="#" class="btn ghost waLink">Message on WhatsApp</a>
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Law chambers · <span class="city">Islamabad</span></div>
+        <h1>Clear legal advice, <i>when it matters most.</i></h1>
+        <p class="lead">Family, property, civil and criminal matters, handled personally and in confidence. Book a consultation in office, online or by phone.</p>
+        <div class="cta">
+          <a href="#book" class="btn">Book a consultation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#" class="btn ghost waLink">WhatsApp the chambers</a>
+        </div>
+        <div class="g-badge" id="gBadge"><span class="stars">★★★★★</span><b id="gRating">5.0</b><span id="gCount" style="color:#9ea8bd">on Google</span></div>
+        <div class="facts">
+          <div><b>12+ yrs</b><small>in practice</small></div>
+          <div><b>High Court</b><small>&amp; district courts</small></div>
+          <div><b>English &amp; Urdu</b><small>consultations</small></div>
+        </div>
       </div>
-      <div class="facts">
-        <div><b>12+ years</b>in practice</div>
-        <div><b>District &amp; High Court</b>appearances</div>
-        <div><b>English &amp; Urdu</b>consultations</div>
-      </div>
-    </div>
-  </div>
-
-  <section id="areas">
-    <div class="wrap">
-      <h2>Practice areas</h2>
-      <p class="sub">Every matter is handled personally, with clear updates at every hearing.</p>
-      <div class="areas">
-        <div class="area"><h3>Family law</h3><p>Sensitive matters handled with discretion.</p><ul><li>Khula &amp; divorce</li><li>Child custody</li><li>Maintenance</li></ul></div>
-        <div class="area"><h3>Property</h3><p>Protect your land and investments.</p><ul><li>Sale deeds &amp; transfers</li><li>Possession disputes</li><li>Inheritance</li></ul></div>
-        <div class="area"><h3>Civil litigation</h3><p>From notice to final decree.</p><ul><li>Recovery suits</li><li>Contract disputes</li><li>Injunctions</li></ul></div>
-        <div class="area"><h3>Criminal defence</h3><p>Prompt action when it matters.</p><ul><li>Bail matters</li><li>FIR quashment</li><li>Trial defence</li></ul></div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1783523206220-58088a2c1f81?w=1400&q=80&auto=format&fit=crop" alt="Row of old law books on a shelf">
+        <div class="hero-card"><small>Next available</small><b id="nextSlot">Tomorrow, 11:00 AM</b><span>In office · online · phone</span></div>
       </div>
     </div>
   </section>
 
-  <section id="process" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="strip">
     <div class="wrap">
-      <h2>How it works</h2>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Confidential</b>Advocate–client privilege</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4z"/></svg><span><b>Plain language</b>No confusing jargon</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span><b>Written fee estimate</b>Before any work starts</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Overseas Pakistanis</b>Online consultations</span></div>
+    </div>
+  </div>
+
+  <section id="practice">
+    <div class="wrap">
+      <span class="kicker">Practice areas</span>
+      <h2>Matters we handle</h2>
+      <p class="sub">Each matter is handled personally from the first notice to the final order, with clear updates after every hearing.</p>
+      <div class="areas">
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20c.5-3.4 2.8-5.5 5.5-5.5s5 2.1 5.5 5.5M14 14.3c2.8-.4 5.4 1.2 6 5.2"/></svg></div><h3>Family law</h3><p>Sensitive matters handled with discretion and care.</p><ul><li>Khula</li><li>Divorce</li><li>Child custody</li><li>Maintenance</li></ul></div>
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><h3>Property</h3><p>Protect your land, home and investments.</p><ul><li>Transfers</li><li>Possession</li><li>Inheritance</li><li>Rent disputes</li></ul></div>
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>Civil litigation</h3><p>From legal notice to final decree.</p><ul><li>Recovery suits</li><li>Contracts</li><li>Injunctions</li></ul></div>
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Criminal defence</h3><p>Prompt action when time matters most.</p><ul><li>Bail</li><li>FIR quashment</li><li>Trial defence</li></ul></div>
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><h3>Corporate &amp; business</h3><p>Set up and protect your business properly.</p><ul><li>SECP registration</li><li>Agreements</li><li>Partnerships</li></ul></div>
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Overseas Pakistanis</h3><p>Handle matters at home without travelling.</p><ul><li>Power of attorney</li><li>Property</li><li>Succession</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chambers" style="padding-top:20px">
+    <div class="wrap chambers">
+      <div class="ch-photo reveal">
+        <img src="https://images.unsplash.com/photo-1769092992534-f2d0210162b9?w=1000&q=80&auto=format&fit=crop" alt="Library bookshelves">
+        <div class="quote">“Every client deserves to understand their options before they decide.”</div>
+      </div>
+      <div class="reveal">
+        <span class="kicker">The chambers</span>
+        <h2><span class="nm">Ahmed Raza</span>, Advocate</h2>
+        <p class="sub" style="margin-bottom:30px">Practising before the district courts and the High Court in <span class="city">Islamabad</span>. The approach is simple: listen carefully, explain plainly, and keep clients informed at every step.</p>
+        <div class="why">
+          <div><span class="n">1</span><div><b>You speak to the advocate directly</b><span>Not a clerk or a junior. Your matter is handled personally.</span></div></div>
+          <div><span class="n">2</span><div><b>Updates after every hearing</b><span>A short WhatsApp note on what happened and what comes next.</span></div></div>
+          <div><span class="n">3</span><div><b>Fees agreed in writing</b><span>A clear estimate after the first consultation, with no surprises later.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process">
+    <div class="wrap">
+      <span class="kicker" style="color:var(--brass)">How it works</span>
+      <h2>From first call to resolution</h2>
       <p class="sub">No long phone calls just to get an appointment.</p>
-      <div class="process">
-        <div class="pstep"><b>Book a slot online</b><span>Choose the matter type, office or online, and a time that suits you.</span></div>
-        <div class="pstep"><b>Share a short summary</b><span>A few lines about your matter, so the consultation starts prepared.</span></div>
-        <div class="pstep"><b>Get clear advice</b><span>Your options, the likely timeline and the costs, explained plainly.</span></div>
+      <div class="p-grid">
+        <div class="p-step reveal"><b>Book online</b><span>Choose your matter type, office, online or phone, and a time that suits you.</span></div>
+        <div class="p-step reveal"><b>Share a short summary</b><span>A few lines about your matter, so the consultation starts prepared.</span></div>
+        <div class="p-step reveal"><b>Consultation</b><span>Your options, likely timeline and realistic costs, explained plainly.</span></div>
+        <div class="p-step reveal"><b>Representation</b><span>If you proceed, a written engagement and regular updates throughout.</span></div>
       </div>
     </div>
   </section>
 
   <section id="book">
     <div class="wrap">
+      <span class="kicker">Consultation</span>
       <h2>Book a consultation</h2>
       <p class="sub">Your details stay confidential. Confirmation comes on WhatsApp.</p>
-      <div class="book">
-        <div>
-          <div class="lbl">Matter type</div>
-          <select id="area"><option>Family law</option><option>Property</option><option>Civil litigation</option><option>Criminal defence</option><option>Other / not sure</option></select>
-          <div class="lbl">Consultation</div>
-          <div class="chips" id="modes"></div>
-          <div class="lbl">Day</div>
-          <div class="chips" id="days"></div>
-          <div class="lbl">Time</div>
-          <div class="chips" id="times"></div>
+      <div class="book reveal">
+        <div class="b-form">
+          <div class="lbl">Consultation type</div>
+          <div class="seg" id="modes"></div>
+          <div class="lbl">Matter</div>
+          <select id="area"><option>Family law</option><option>Property</option><option>Civil litigation</option><option>Criminal defence</option><option>Corporate &amp; business</option><option>Overseas Pakistani matter</option><option>Other / not sure</option></select>
+          <div class="lbl">Day</div><div class="chips" id="days"></div>
+          <div class="lbl">Time</div><div class="chips" id="times"></div>
           <div class="lbl">Your details</div>
-          <input id="nm" placeholder="Full name" autocomplete="name">
-          <input id="ph" placeholder="WhatsApp number" inputmode="tel" autocomplete="tel">
-          <textarea id="brief" placeholder="Briefly describe your matter (optional). Please do not share documents here."></textarea>
+          <div class="two"><input id="nm" placeholder="Full name" autocomplete="name"><input id="ph" placeholder="WhatsApp number" inputmode="tel" autocomplete="tel"></div>
+          <textarea id="brief" placeholder="Briefly describe your matter (optional). Please don’t share documents here."></textarea>
         </div>
-        <div>
-          <div class="summary" id="summary">
-            <div class="lbl">Your booking</div>
+        <div class="b-side">
+          <div id="summary">
+            <h3>Your request</h3>
             <div class="row"><span>Matter</span><span id="sArea">—</span></div>
             <div class="row"><span>Type</span><span id="sMode">—</span></div>
             <div class="row"><span>When</span><span id="sWhen">—</span></div>
-            <div class="row" style="border-bottom:0"><span>Consultation fee</span><span id="sFee">—</span></div>
+            <div class="row"><span>Consultation fee</span><span id="sFee">—</span></div>
             <div class="err" id="err"></div>
-            <button class="btn dark" style="width:100%" id="confirm">Request consultation</button>
-            <p style="font-size:13px;color:var(--muted);margin:12px 0 0">The chamber confirms on WhatsApp and shares the address or video link.</p>
+            <button class="btn" id="confirm">Request consultation</button>
+            <div class="priv"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:2px"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>The chambers confirm on WhatsApp and share the address or video link.</div>
           </div>
-          <div class="summary done" id="done">
-            <div class="tick">✓</div>
-            <h3 class="serif" style="margin:0 0 6px">Request received</h3>
-            <p style="color:var(--muted);font-size:15px;margin:0 0 16px" id="doneTxt"></p>
+          <div class="done" id="done">
+            <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></div>
+            <h3>Request received</h3>
+            <p id="doneTxt"></p>
             <a class="btn wa" id="waConfirm" target="_blank" rel="noopener">Send on WhatsApp</a>
-            <p style="font-size:13px;color:var(--muted);margin:14px 0 0">The booking goes into the chamber's calendar, with a reminder the day before.</p>
+            <p style="font-size:13px;margin-top:14px">The booking goes into the chambers’ calendar, with a reminder the day before.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="fees" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <section id="fees" style="padding-top:20px">
     <div class="wrap">
+      <span class="kicker">Fees</span>
       <h2>Consultation fees</h2>
-      <p class="sub">Case fees are agreed in writing after the first consultation, with no hidden charges.</p>
+      <p class="sub">Case fees are agreed in writing after the first consultation, based on the matter and the expected number of hearings.</p>
       <div class="fees">
-        <div class="fee-card"><b>Phone call</b><div class="amt">PKR <span class="feeLow">3,000</span></div><p>20 minutes · quick guidance</p></div>
-        <div class="fee-card pop"><b>Office consultation</b><div class="amt">PKR <span class="fee">5,000</span></div><p>45 minutes · documents reviewed</p></div>
-        <div class="fee-card"><b>Online (video)</b><div class="amt">PKR <span class="fee">5,000</span></div><p>45 minutes · from anywhere, overseas Pakistanis welcome</p></div>
+        <div class="fee reveal"><h3>Phone call</h3><div class="amt">PKR <span class="feeLow">3,000</span></div><p>20 minutes</p><ul><li>Quick guidance on your options</li><li>Same-day slots often available</li></ul></div>
+        <div class="fee pop reveal"><h3>Office consultation</h3><div class="amt">PKR <span class="fee1">5,000</span></div><p>45 minutes</p><ul><li>Documents reviewed in person</li><li>Written next steps</li></ul></div>
+        <div class="fee reveal"><h3>Online (video)</h3><div class="amt">PKR <span class="fee1">5,000</span></div><p>45 minutes</p><ul><li>From anywhere in the world</li><li>Ideal for overseas Pakistanis</li></ul></div>
       </div>
     </div>
   </section>
 
-  <section id="faq" class="faq">
+  <section style="padding-top:20px">
     <div class="wrap">
-      <h2>Questions</h2>
-      <p class="sub">Anything else? Send a message on WhatsApp.</p>
-      <details><summary>Is my consultation confidential?</summary><p>Yes. Everything you share is protected by advocate–client privilege.</p></details>
-      <details><summary>Can overseas Pakistanis get help?</summary><p>Yes. Online consultations are available, and many matters such as property and inheritance can proceed through a power of attorney.</p></details>
-      <details><summary>What should I bring?</summary><p>Any documents related to your matter: agreements, notices, FIR copy, property papers, or court orders.</p></details>
-      <details><summary>How are case fees decided?</summary><p>After the first consultation you get a written fee estimate, based on the matter and the expected number of hearings.</p></details>
-      <p class="disclaimer">The information on this website is general and is not legal advice. An advocate–client relationship begins only after a consultation is confirmed.</p>
+      <span class="kicker">Client experiences</span>
+      <h2>What clients say</h2>
+      <p class="sub">Your real Google reviews appear here once your site goes live.</p>
+      <div class="reviews">
+        <div class="rev reveal"><span class="q">“</span><p>Explained my property dispute in simple Urdu, told me honestly what to expect, and kept me updated after every hearing.</p><div class="who"><div><b>Bilal A.</b><small>Property matter</small></div><span class="tag">Sample</span></div></div>
+        <div class="rev reveal"><span class="q">“</span><p>I live in Dubai and handled my father’s inheritance matter entirely through online consultations and a power of attorney.</p><div class="who"><div><b>Kashif M.</b><small>Overseas client</small></div><span class="tag">Sample</span></div></div>
+        <div class="rev reveal"><span class="q">“</span><p>A very sensitive family matter, handled with patience and complete discretion. I always knew what was happening.</p><div class="who"><div><b>Name withheld</b><small>Family law</small></div><span class="tag">Sample</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap faq-grid">
+      <div class="reveal">
+        <span class="kicker">FAQ</span>
+        <h2>Common questions</h2>
+        <details open><summary>Is my consultation confidential?</summary><p>Yes. Everything you share is protected by advocate–client privilege.</p></details>
+        <details><summary>Can overseas Pakistanis get help?</summary><p>Yes. Online consultations are available, and many property and inheritance matters can proceed through a power of attorney.</p></details>
+        <details><summary>What should I bring?</summary><p>Any documents related to your matter: agreements, notices, FIR copy, property papers or court orders.</p></details>
+        <details><summary>How are case fees decided?</summary><p>After the first consultation you receive a written estimate, based on the matter and the expected number of hearings.</p></details>
+      </div>
+      <div class="reveal">
+        <div class="office">
+          <iframe id="map" title="Chambers location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="info">
+            <p><b>Chambers:</b> <span class="area-txt">Islamabad</span></p>
+            <p><b>Hours:</b> Monday to Saturday, 10 AM to 6 PM</p>
+            <p><b>WhatsApp:</b> <a href="#" class="waLink" id="phoneTxt">+92 300 0000000</a></p>
+          </div>
+        </div>
+        <p class="disclaimer">The information on this website is general and is not legal advice. An advocate–client relationship begins only after a consultation is confirmed.</p>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div><b style="color:#fff" class="advName">Ahmed Raza</b> · Advocate High Court<br><span class="city">Islamabad</span> · Monday to Saturday, 10 AM to 6 PM</div>
-    <div>Sample website · names, figures and fees are placeholders.</div>
+    <div class="f-grid">
+      <div><h4 class="nm">Ahmed Raza</h4><p>Advocate · Law Chambers<br><span class="city">Islamabad</span></p></div>
+      <div><h4>Quick links</h4><p><a href="#practice">Practice areas</a><br><a href="#book">Book a consultation</a><br><a href="#fees">Fees</a></p></div>
+      <div><h4>Hours</h4><p>Monday to Saturday<br>10:00 AM to 6:00 PM</p></div>
+    </div>
+    <div class="f-bottom"><span>© <span id="yr"></span> <span class="nm">Ahmed Raza</span></span><span>Sample website · photos from Unsplash · figures and reviews are placeholders</span></div>
   </div>
 </footer>
 
-<a href="#" class="float-wa waLink" aria-label="Chat on WhatsApp">💬</a>
+<a href="#" class="float-wa waLink" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
 
 <script>
 (function(){
-  // Personalise: ?name=Ayesha%20Siddiqui&city=Islamabad&phone=923001234567&fee=6000
+  /* Personalise: ?name=Sardar%20Wajahat&city=Islamabad&area=District%20Courts%20G-11%2F4&phone=923001234567&fee=6000&rating=5.0&reviews=38 */
   var p = new URLSearchParams(location.search);
+  function clean(v,n){ return (v||'').replace(/[<>]/g,'').trim().slice(0,n); }
   var CFG = {
-    name:  (p.get('name')  || 'Ahmed Raza').slice(0,60),
-    city:  (p.get('city')  || 'Islamabad').slice(0,40),
-    phone: (p.get('phone') || '923000000000').replace(/\D/g,'').slice(0,15),
-    fee:   parseInt((p.get('fee') || '5000').replace(/\D/g,''),10) || 5000
+    name: clean(p.get('name'),60) || 'Ahmed Raza',
+    city: clean(p.get('city'),40) || 'Islamabad',
+    area: clean(p.get('area'),60),
+    phone: (p.get('phone')||'923000000000').replace(/\D/g,'').slice(0,15),
+    fee: parseInt((p.get('fee')||'5000').replace(/\D/g,''),10) || 5000,
+    rating: clean(p.get('rating'),4),
+    reviews: (p.get('reviews')||'').replace(/\D/g,'').slice(0,6)
   };
   var fmt = function(n){ return n.toLocaleString('en-PK'); };
-  var initials = CFG.name.replace(/^(adv\.?|advocate|barrister)\s*/i,'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase();}).join('') || 'AD';
   var feeLow = Math.round(CFG.fee*0.6/500)*500;
-  document.querySelectorAll('.advName').forEach(function(el){ el.textContent = CFG.name; });
-  document.querySelectorAll('.city').forEach(function(el){ el.textContent = CFG.city; });
-  document.querySelectorAll('.fee').forEach(function(el){ el.textContent = fmt(CFG.fee); });
-  document.querySelectorAll('.feeLow').forEach(function(el){ el.textContent = fmt(feeLow); });
-  document.getElementById('initials').textContent = initials;
+  function setAll(sel,t){ document.querySelectorAll(sel).forEach(function(el){ el.textContent = t; }); }
+  setAll('.nm', CFG.name); setAll('.city', CFG.city);
+  setAll('.area-txt', (CFG.area ? CFG.area + ', ' : '') + CFG.city);
+  setAll('.fee1', fmt(CFG.fee)); setAll('.feeLow', fmt(feeLow));
   document.getElementById('demoFor').textContent = 'prepared for ' + CFG.name;
+  document.getElementById('yr').textContent = new Date().getFullYear();
   document.title = CFG.name + ' · Advocate in ' + CFG.city;
+  if (CFG.rating){ document.getElementById('gRating').textContent = CFG.rating; document.getElementById('gCount').textContent = (CFG.reviews ? CFG.reviews + ' reviews ' : '') + 'on Google'; }
+  else document.getElementById('gBadge').style.display = 'none';
+  var ph = CFG.phone;
+  document.getElementById('phoneTxt').textContent = ph.length > 10 ? '+' + ph.slice(0,2) + ' ' + ph.slice(2,5) + ' ' + ph.slice(5) : ph;
+  document.getElementById('map').src = 'https://www.google.com/maps?q=' + encodeURIComponent(CFG.name + ' advocate ' + (CFG.area||'') + ' ' + CFG.city) + '&output=embed';
   var waBase = 'https://wa.me/' + CFG.phone;
-  document.querySelectorAll('.waLink').forEach(function(a){
-    a.href = waBase + '?text=' + encodeURIComponent('Assalam o Alaikum, I would like to book a legal consultation.');
-    a.target = '_blank'; a.rel = 'noopener';
-  });
+  document.querySelectorAll('.waLink').forEach(function(a){ a.href = waBase + '?text=' + encodeURIComponent('Assalam o Alaikum, I would like to book a legal consultation.'); a.target='_blank'; a.rel='noopener'; });
 
+  var hdr = document.getElementById('hdr');
+  addEventListener('scroll', function(){ hdr.classList.toggle('scrolled', scrollY > 10); }, {passive:true});
+  var links = document.getElementById('links');
+  document.getElementById('burger').onclick = function(){ links.classList.toggle('open'); };
+  links.querySelectorAll('a').forEach(function(a){ a.onclick = function(){ links.classList.remove('open'); }; });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // ---- booking
   var state = {mode:null, modeFee:0, day:null, time:null};
   var area = document.getElementById('area');
+  var MODES = [{label:'In office', sub:'45 min', fee:CFG.fee},{label:'Online video', sub:'45 min', fee:CFG.fee},{label:'Phone call', sub:'20 min', fee:feeLow}];
+  var modesEl = document.getElementById('modes');
+  MODES.forEach(function(m){
+    var b = document.createElement('button'); b.type='button'; b.textContent = m.label;
+    var s = document.createElement('small'); s.textContent = m.sub + ' · PKR ' + fmt(m.fee); b.appendChild(s);
+    b.onclick = function(){ modesEl.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); state.mode = m.label; state.modeFee = m.fee; update(); };
+    modesEl.appendChild(b);
+  });
+  var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var TIMES=[['10:00 AM',10],['11:00 AM',11],['12:00 PM',12],['2:30 PM',14],['3:30 PM',15],['4:30 PM',16],['5:30 PM',17]];
+  var now = new Date(), dates=[];
+  for (var i=0; dates.length<6 && i<10; i++){ var d=new Date(now); d.setDate(now.getDate()+i); if (d.getDay()!==0) dates.push(d); }
+  function isToday(d){ return d.toDateString()===now.toDateString(); }
+  function isTomorrow(d){ var t=new Date(now); t.setDate(now.getDate()+1); return d.toDateString()===t.toDateString(); }
+  function dn(d){ return isToday(d)?'Today':isTomorrow(d)?'Tomorrow':DAYS[d.getDay()]; }
+  function dl(d){ return dn(d) + ', ' + d.getDate() + ' ' + MON[d.getMonth()]; }
+  function busy(d,i){ var x=Math.sin(d.getDate()*13+i*11)*10000; return (x-Math.floor(x)) < 0.3; }
+  function unavailable(d,i){ return busy(d,i) || (isToday(d) && TIMES[i][1] <= now.getHours()); }
   function chipGroup(el, list, onPick){
     el.innerHTML = '';
     list.forEach(function(o){
       var b = document.createElement('button'); b.type='button'; b.className='chip';
       if (o.small){ var s=document.createElement('small'); s.textContent=o.small; b.appendChild(s); }
-      b.appendChild(document.createTextNode(o.label));
-      if (o.disabled) b.disabled = true;
-      b.onclick = function(){ el.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); onPick(o.value, o); update(); };
+      b.appendChild(document.createTextNode(o.label)); b.disabled = !!o.disabled;
+      b.onclick = function(){ el.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); onPick(o.value); update(); };
       el.appendChild(b);
     });
   }
-  chipGroup(document.getElementById('modes'), [
-    {label:'In office', value:'In office', fee:CFG.fee},
-    {label:'Online (video)', value:'Online (video)', fee:CFG.fee},
-    {label:'Phone call', value:'Phone call', fee:feeLow}
-  ], function(v,o){ state.mode=v; state.modeFee=o.fee; });
-  document.querySelector('#modes .chip').click();
-
-  var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var TIMES=[['10:00 AM',10],['11:00 AM',11],['12:00 PM',12],['2:30 PM',14],['3:30 PM',15],['4:30 PM',16],['5:30 PM',17]];
-  var now = new Date(), dates=[];
-  for (var i=0; dates.length<6 && i<10; i++){ var d=new Date(now); d.setDate(now.getDate()+i); if (d.getDay()!==0) dates.push(d); } // closed Sundays
-  function isToday(d){ return d.toDateString()===now.toDateString(); }
-  function dl(d){ return (isToday(d)?'Today':DAYS[d.getDay()]) + ', ' + d.getDate() + ' ' + MON[d.getMonth()]; }
-  function busy(d,i){ var x=Math.sin(d.getDate()*13+i*11)*10000; return (x-Math.floor(x)) < 0.3; }
-  function showTimes(d){
-    state.time=null;
-    chipGroup(document.getElementById('times'), TIMES.map(function(t,i){ return {label:t[0], value:t[0], disabled: busy(d,i) || (isToday(d) && t[1] <= now.getHours())}; }), function(v){ state.time=v; });
-  }
-  chipGroup(document.getElementById('days'), dates.map(function(d){ return {label:d.getDate()+' '+MON[d.getMonth()], small:isToday(d)?'Today':DAYS[d.getDay()], value:d}; }), function(d){ state.day=d; showTimes(d); });
-  var dayChips = document.querySelectorAll('#days .chip');
-  for (var k=0; k<dayChips.length; k++){ dayChips[k].click(); if (document.querySelector('#times .chip:not(:disabled)')) break; }
-
-  area.onchange = update;
+  function showTimes(d){ state.time=null; chipGroup(document.getElementById('times'), TIMES.map(function(t,i){ return {label:t[0], value:t[0], disabled:unavailable(d,i)}; }), function(v){ state.time=v; }); }
+  chipGroup(document.getElementById('days'), dates.map(function(d){ return {label:d.getDate()+' '+MON[d.getMonth()], small:dn(d), value:d}; }), function(d){ state.day=d; showTimes(d); });
   function update(){
     document.getElementById('sArea').textContent = area.value;
     document.getElementById('sMode').textContent = state.mode || '—';
@@ -291,21 +504,22 @@
     document.getElementById('sFee').textContent = state.modeFee ? 'PKR ' + fmt(state.modeFee) : '—';
     document.getElementById('err').textContent = '';
   }
-  update();
+  area.onchange = update;
+  modesEl.querySelector('button').click();
+  var dc = document.querySelectorAll('#days .chip');
+  for (var k=0;k<dc.length;k++){ dc[k].click(); if (document.querySelector('#times .chip:not(:disabled)')) break; }
+  (function(){ for (var di=0; di<dates.length; di++) for (var ti=0; ti<TIMES.length; ti++) if (!unavailable(dates[di],ti)){ document.getElementById('nextSlot').textContent = dn(dates[di]) + ', ' + TIMES[ti][0]; return; } })();
 
   document.getElementById('confirm').onclick = function(){
-    var nm = document.getElementById('nm').value.trim(), ph = document.getElementById('ph').value.replace(/\D/g,'');
-    var brief = document.getElementById('brief').value.trim().slice(0,400);
-    var err = document.getElementById('err');
+    var nm = document.getElementById('nm').value.trim(), phn = document.getElementById('ph').value.replace(/\D/g,''), brief = document.getElementById('brief').value.trim().slice(0,400), err = document.getElementById('err');
     if (!state.time){ err.textContent = 'Please choose a time.'; return; }
     if (nm.length<2){ err.textContent = 'Please enter your name.'; return; }
-    if (ph.length<10){ err.textContent = 'Please enter a valid WhatsApp number.'; return; }
+    if (phn.length<10){ err.textContent = 'Please enter a valid WhatsApp number.'; return; }
     var when = dl(state.day) + ', ' + state.time;
     var msg = 'Assalam o Alaikum, consultation request\nName: ' + nm + '\nMatter: ' + area.value + '\nType: ' + state.mode + '\nWhen: ' + when + '\nFee: PKR ' + fmt(state.modeFee) + (brief ? '\nSummary: ' + brief : '');
     document.getElementById('waConfirm').href = waBase + '?text=' + encodeURIComponent(msg);
     document.getElementById('doneTxt').textContent = area.value + ' · ' + state.mode + ' · ' + when;
-    document.getElementById('summary').style.display='none';
-    document.getElementById('done').style.display='block';
+    document.getElementById('summary').style.display='none'; document.getElementById('done').style.display='block';
   };
 })();
 </script>

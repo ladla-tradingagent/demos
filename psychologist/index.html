@@ -3,411 +3,626 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clinical Psychologist — Book a Session</title>
+<title>Clinical Psychologist · Book a Session</title>
+<meta name="description" content="Private, evidence-based therapy for anxiety, stress, depression and relationships. Book in clinic or online in under a minute.">
+<meta property="og:title" content="Therapy that meets you where you are">
+<meta property="og:description" content="Book a private session in clinic or online. Confirmed on WhatsApp in seconds.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1754037783933-c25ff9f68f87?w=1200&h=630&fit=crop&q=80">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231f3b36'/%3E%3Cpath d='M32 46c-8-6-13-11-13-17a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 6-5 11-13 17z' fill='%23f6f2ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f7f4ee; --card:#ffffff; --ink:#1f2a2a; --muted:#5f6b6b;
-    --brand:#2f6f6a; --brand-2:#e7f0ee; --accent:#c8855a; --line:#e4ded3;
-    --radius:18px;
+    --forest:#1f3b36; --forest-2:#2b4d47; --sage:#8aa89b; --sage-soft:#e4ece7;
+    --cream:#f6f2ea; --paper:#fffdf8; --ink:#1b2422; --muted:#5f6a67; --line:#e5dfd3;
+    --clay:#c47a55; --radius:22px;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
   a{color:inherit}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-  .demo-bar{background:#1f2a2a;color:#f7f4ee;text-align:center;font-size:13px;padding:7px 12px;letter-spacing:.2px}
-  .demo-bar b{color:#f3c9a8}
-  header{position:sticky;top:0;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:700}
-  .logo-mark{width:36px;height:36px;border-radius:50%;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:15px}
-  .nav a.btn{padding:10px 18px}
-  .nav-links{display:flex;gap:26px;font-size:15px;color:var(--muted)}
-  .nav-links a{text-decoration:none}
-  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;border:0;border-radius:999px;padding:14px 26px;font-weight:600;font-size:15px;cursor:pointer;transition:transform .15s, background .15s}
-  .btn:hover{background:#255a56;transform:translateY(-1px)}
-  .btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .serif{font-family:var(--serif)}
+  .demo-bar{background:var(--forest);color:#dfe8e3;text-align:center;font-size:12.5px;padding:6px 12px;letter-spacing:.2px}
+  .demo-bar b{color:#f2c9ad;font-weight:600}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.86);backdrop-filter:saturate(1.4) blur(12px);transition:box-shadow .25s}
+  header.scrolled{box-shadow:0 1px 0 var(--line),0 10px 30px -20px rgba(0,0,0,.25)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .mark{width:42px;height:42px;border-radius:50%;background:var(--forest);display:grid;place-items:center}
+  .brand b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.1}
+  .brand small{color:var(--muted);font-size:12.5px}
+  .links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+  .links a{text-decoration:none;transition:color .2s}
+  .links a:hover{color:var(--forest)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:#fff;text-decoration:none;border:0;border-radius:999px;padding:14px 26px;font:600 15px var(--sans);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+  .btn:hover{background:var(--forest-2);transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(31,59,54,.6)}
+  .btn.light{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 1.5px var(--forest)}
+  .btn.light:hover{background:var(--forest);color:#fff}
   .btn.wa{background:#1fa855}
-  .btn.wa:hover{background:#178a45}
-  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:72px 0 64px}
-  .eyebrow{display:inline-block;background:var(--brand-2);color:var(--brand);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px}
-  h1{font-size:46px;line-height:1.12;margin:16px 0 14px;letter-spacing:-.5px}
-  h1 em{font-style:normal;color:var(--brand)}
-  .lead{font-size:18px;color:var(--muted);max-width:540px}
-  .hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-  .trust{display:flex;gap:28px;margin-top:34px;color:var(--muted);font-size:14px;flex-wrap:wrap}
-  .trust b{display:block;font-size:22px;color:var(--ink)}
-  .portrait{aspect-ratio:4/5;border-radius:28px;background:
-      radial-gradient(circle at 50% 38%, #f3e1cf 0 17%, transparent 17.5%),
-      radial-gradient(ellipse at 50% 92%, #2f6f6a 0 40%, transparent 40.5%),
-      linear-gradient(160deg,#dfe9e6,#c9dbd6);position:relative;box-shadow:0 30px 60px -30px rgba(31,42,42,.35)}
-  .portrait .tag{position:absolute;left:-18px;bottom:36px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px -12px rgba(0,0,0,.25);font-size:14px}
-  .portrait .tag b{display:block;font-size:15px}
-  section{padding:70px 0}
-  h2{font-size:34px;margin:0 0 10px;letter-spacing:-.3px}
-  .sub{color:var(--muted);margin:0 0 36px;max-width:620px}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-  .card h3{margin:0 0 8px;font-size:19px}
-  .card p{margin:0;color:var(--muted);font-size:15px}
-  .price{margin-top:16px;font-weight:700;color:var(--brand)}
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-  .about ul{padding-left:18px;color:var(--muted)}
-  /* booking */
-  .booking{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px}
-  .step-label{font-weight:700;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:0 0 10px}
-  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
-  .chip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font-size:14px;min-width:76px;text-align:center;transition:all .15s;font-family:inherit;color:var(--ink)}
-  .chip small{display:block;color:var(--muted);font-size:12px}
-  .chip:hover{border-color:var(--brand)}
-  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-  .chip.on small{color:#d6ebe7}
-  .chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-  .field input,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:#fff}
-  .field input:focus,.field select:focus{outline:none;border-color:var(--brand)}
-  .summary{background:var(--brand-2);border-radius:18px;padding:22px}
-  .summary .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #c9dbd6;font-size:15px}
-  .summary .row:last-of-type{border-bottom:0}
-  .summary .row span:first-child{color:var(--muted)}
-  .err{color:#b24a3a;font-size:14px;min-height:20px;margin:6px 0}
-  .done{display:none;text-align:center;padding:10px}
-  .done .tick{width:64px;height:64px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto 12px}
-  .cal{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;font-size:14px}
-  .cal .ev{border-left:4px solid var(--brand);background:var(--brand-2);padding:8px 10px;border-radius:8px;margin-top:8px}
-  /* whatsapp demo */
-  .auto{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center}
-  .steps{list-style:none;padding:0;margin:0;counter-reset:s}
-  .steps li{counter-increment:s;padding:14px 0 14px 52px;position:relative;border-bottom:1px solid var(--line)}
-  .steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
-  .steps b{display:block}
+  .btn svg{width:18px;height:18px}
+  .burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.25s}
+
+  /* hero */
+  .hero{padding:56px 0 90px}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);color:var(--forest);font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:#3fae6a;box-shadow:0 0 0 4px rgba(63,174,106,.18)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5.2vw,66px);line-height:1.04;letter-spacing:-1.2px;margin:22px 0 20px}
+  h1 em{font-style:italic;color:var(--forest-2)}
+  .lead{font-size:18.5px;color:var(--muted);max-width:520px;margin:0}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .proof{display:flex;align-items:center;gap:22px;margin-top:40px;flex-wrap:wrap}
+  .g-badge{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+  .g-badge .stars{color:#f4b400;letter-spacing:1px;font-size:15px}
+  .g-badge b{font-size:15px}
+  .g-badge small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+  .proof .stat b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;line-height:1}
+  .proof .stat small{color:var(--muted);font-size:13px}
+  .hero-media{position:relative}
+  .hero-media .photo{border-radius:32px;overflow:hidden;aspect-ratio:4/4.6;box-shadow:0 40px 80px -40px rgba(31,59,54,.55)}
+  .hero-media .photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+  .float{position:absolute;background:var(--paper);border-radius:18px;padding:14px 18px;box-shadow:0 24px 50px -24px rgba(0,0,0,.35);font-size:14px;animation:bob 6s ease-in-out infinite}
+  .float b{display:block;font-size:15px}
+  .float small{color:var(--muted)}
+  .f1{left:-34px;bottom:56px;display:flex;gap:12px;align-items:center}
+  .f1 .ic{width:40px;height:40px;border-radius:12px;background:var(--sage-soft);display:grid;place-items:center;color:var(--forest)}
+  .f2{right:-22px;top:42px;animation-delay:-3s}
+  .f2 .row{display:flex;gap:6px;margin-top:8px}
+  .f2 .row span{background:var(--sage-soft);color:var(--forest);font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* marquee */
+  .marquee{background:var(--forest);color:#e6eee9;overflow:hidden;padding:18px 0}
+  .track{display:flex;gap:46px;width:max-content;animation:slide 38s linear infinite;font-family:var(--serif);font-size:21px;font-style:italic}
+  .track span{display:flex;align-items:center;gap:46px;white-space:nowrap}
+  .track span::after{content:"✦";font-style:normal;color:var(--clay);font-size:14px}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:104px 0}
+  .kicker{text-transform:uppercase;letter-spacing:2px;font-size:12.5px;font-weight:600;color:var(--clay)}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,46px);line-height:1.1;letter-spacing:-.6px;margin:12px 0 16px}
+  .sub{color:var(--muted);font-size:17px;max-width:600px;margin:0 0 48px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+  .portrait{position:relative}
+  .portrait img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%}
+  .portrait .sig{position:absolute;right:-26px;bottom:-26px;background:var(--forest);color:#fff;border-radius:22px;padding:22px 24px;max-width:250px;font-family:var(--serif);font-size:18px;font-style:italic;line-height:1.35}
+  .creds{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+  .cred{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .cred svg{flex:none;color:var(--forest);width:22px;height:22px;margin-top:2px}
+  .cred b{display:block;font-size:15px}
+  .cred span{color:var(--muted);font-size:13.5px}
+
+  /* areas */
+  .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .area{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .area:hover{transform:translateY(-6px);box-shadow:0 30px 50px -32px rgba(31,59,54,.45);border-color:transparent}
+  .area .ic{width:52px;height:52px;border-radius:16px;background:var(--sage-soft);display:grid;place-items:center;color:var(--forest);margin-bottom:20px}
+  .area .ic svg{width:26px;height:26px}
+  .area h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 8px}
+  .area p{color:var(--muted);margin:0;font-size:15px}
+
+  /* first session */
+  .journey{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .j-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .steps{list-style:none;margin:0;padding:0}
+  .steps li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:0}
+  .steps .n{font-family:var(--serif);font-size:34px;color:var(--clay);line-height:1}
+  .steps b{display:block;font-size:17px;margin-bottom:4px}
   .steps span{color:var(--muted);font-size:15px}
-  .phone{background:#111;border-radius:38px;padding:12px;box-shadow:0 30px 60px -25px rgba(0,0,0,.45)}
-  .screen{background:#e9e1d6;border-radius:28px;height:560px;overflow:hidden;display:flex;flex-direction:column}
-  .wa-top{background:#075e54;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;font-size:14px}
-  .wa-top .av{width:34px;height:34px;border-radius:50%;background:#2f6f6a;display:grid;place-items:center;font-weight:700}
+  .j-photo{border-radius:28px;overflow:hidden;aspect-ratio:5/4}
+  .j-photo img{width:100%;height:100%;object-fit:cover}
+
+  /* booking */
+  .book{background:var(--forest);color:#fff;border-radius:36px;padding:56px;display:grid;grid-template-columns:1.25fr .75fr;gap:44px;position:relative;overflow:hidden}
+  .book::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(138,168,155,.28),transparent 65%);right:-160px;top:-200px}
+  .book h2{color:#fff}
+  .book .sub{color:#c9d8d1;margin-bottom:30px}
+  .lbl{font-size:12.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#a9c2b7;margin:0 0 12px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+  .chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:11px 14px;min-width:78px;text-align:center;font:500 14px var(--sans);cursor:pointer;transition:all .18s}
+  .chip small{display:block;color:#a9c2b7;font-size:11.5px;font-weight:500}
+  .chip:hover{border-color:#fff}
+  .chip.on{background:#fff;color:var(--forest);border-color:#fff}
+  .chip.on small{color:var(--clay)}
+  .chip:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fields .full{grid-column:1/-1}
+  .book input,.book select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:15px var(--sans)}
+  .book input::placeholder{color:#9fb6ac}
+  .book select option{color:#000}
+  .book input:focus,.book select:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.12)}
+  .ticket{background:var(--paper);color:var(--ink);border-radius:26px;padding:28px;position:relative;z-index:1;align-self:start}
+  .ticket h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 14px}
+  .t-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .t-row span:first-child{color:var(--muted)}
+  .t-row span:last-child{font-weight:600;text-align:right}
+  .err{color:#b4472f;font-size:14px;min-height:22px;margin:10px 0 4px}
+  .ticket .btn{width:100%;justify-content:center}
+  .note{font-size:12.5px;color:var(--muted);margin:12px 0 0;display:flex;gap:6px;align-items:flex-start}
+  .done{display:none;text-align:center}
+  .done .tick{width:64px;height:64px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;margin:0 auto 14px}
+  .cal{margin-top:20px;text-align:left;background:var(--cream);border-radius:16px;padding:14px}
+  .cal small{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+  .cal .ev{margin-top:8px;border-left:4px solid var(--forest);background:#fff;border-radius:8px;padding:10px 12px;font-size:14px}
+
+  /* automation */
+  .auto{display:grid;grid-template-columns:1fr 360px;gap:80px;align-items:center}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .feat div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .feat svg{width:24px;height:24px;color:var(--clay);margin-bottom:10px}
+  .feat b{display:block;margin-bottom:4px}
+  .feat span{color:var(--muted);font-size:14.5px}
+  .phone{background:#101614;border-radius:46px;padding:12px;box-shadow:0 50px 90px -40px rgba(0,0,0,.6)}
+  .screen{background:#efe7dd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='4' cy='4' r='1.2' fill='%23d9cfc2'/%3E%3C/svg%3E");border-radius:36px;height:600px;overflow:hidden;display:flex;flex-direction:column}
+  .wa-top{background:#075e54;color:#fff;padding:34px 16px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
+  .wa-top .av{width:36px;height:36px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-weight:600}
   .wa-top small{display:block;opacity:.8;font-size:12px}
-  .chat{flex:1;padding:14px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
-  .msg{max-width:82%;padding:8px 11px;border-radius:10px;font-size:13.5px;line-height:1.45;white-space:pre-line;animation:pop .25s ease}
-  .msg.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
-  .msg.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
-  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .replay{margin-top:14px;text-align:center}
-  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
-  .faq summary{font-weight:600;cursor:pointer}
-  .faq p{color:var(--muted);margin:10px 0 0}
-  footer{background:#1f2a2a;color:#cfd8d6;padding:40px 0;font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  .float-wa{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;text-decoration:none;font-size:26px;box-shadow:0 10px 25px -8px rgba(0,0,0,.4);z-index:20}
-  @media (max-width:860px){
-    .hero,.about,.booking,.auto{grid-template-columns:1fr}
-    .grid3{grid-template-columns:1fr}
-    h1{font-size:34px}
-    .nav-links{display:none}
-    .portrait{max-width:360px}
-    .auto .phone{max-width:340px;margin:0 auto}
+  .chat{flex:1;padding:14px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+  .msg{max-width:84%;padding:8px 11px 6px;border-radius:12px;font-size:13.5px;line-height:1.45;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .3s ease}
+  .msg.in{background:#fff;align-self:flex-start;border-top-left-radius:3px}
+  .msg.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:3px}
+  .msg time{display:block;text-align:right;font-size:10.5px;color:#8a948f;margin-top:2px}
+  .typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:4px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#a3aca8;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+
+  /* reviews */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rev{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+  .rev .stars{color:#f4b400;letter-spacing:2px}
+  .rev p{font-family:var(--serif);font-size:19px;line-height:1.45;margin:14px 0 22px;flex:1}
+  .rev .who{display:flex;align-items:center;gap:12px;font-size:14px}
+  .rev .who i{width:38px;height:38px;border-radius:50%;background:var(--sage-soft);display:grid;place-items:center;font-style:normal;font-weight:600;color:var(--forest)}
+  .rev .who small{display:block;color:var(--muted)}
+  .tag{font-size:11px;background:var(--cream);border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:2px 7px;margin-left:auto}
+
+  /* fees + faq */
+  .fees{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .fee{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .fee.pop{background:var(--forest);color:#fff;border-color:var(--forest)}
+  .fee.pop p,.fee.pop li{color:#c9d8d1}
+  .fee h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 4px}
+  .fee .amt{font-family:var(--serif);font-size:40px;margin:14px 0 2px}
+  .fee .amt small{font-family:var(--sans);font-size:14px;color:inherit;opacity:.7}
+  .fee p{color:var(--muted);margin:0;font-size:14.5px}
+  .fee ul{padding-left:18px;margin:18px 0 0;color:var(--muted);font-size:14.5px}
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{font-weight:600;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;color:var(--clay);line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin:10px 0 0}
+  .visit{background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+  .visit iframe{width:100%;height:260px;border:0;display:block;filter:saturate(.8)}
+  .visit .info{padding:24px 26px}
+  .visit .info p{margin:6px 0;color:var(--muted);font-size:15px}
+  .visit .info b{color:var(--ink)}
+
+  footer{background:#152a26;color:#b6c7c0;padding:64px 0 30px;font-size:14.5px}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer h4{color:#fff;font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 12px}
+  footer a{text-decoration:none}
+  .f-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+  .float-wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);z-index:60;transition:transform .2s}
+  .float-wa:hover{transform:scale(1.08)}
+  .float-wa svg{width:30px;height:30px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .hero-grid,.about,.j-grid,.book,.auto,.faq-grid{grid-template-columns:1fr}
+    .areas,.reviews,.fees{grid-template-columns:1fr 1fr}
+    .hero-media{max-width:520px}
+    .portrait{max-width:460px}
+    .auto .phone{max-width:360px;margin:0 auto}
+    .links{display:none}
+    .burger{display:block}
+    .nav .btn{display:none}
+    .links.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:8px 24px 18px}
+    .links.open a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
+    .book{padding:36px 24px;border-radius:28px}
+    .f1{left:12px}.f2{right:12px}
   }
+  @media (max-width:640px){
+    section{padding:76px 0}
+    .areas,.reviews,.fees,.creds,.feat,.fields,.f-grid{grid-template-columns:1fr}
+    .portrait .sig{right:12px;bottom:-22px}
+    .proof{gap:16px}
+    .g-badge{width:100%}
+  }
+  @media (max-width:640px){ .demo-bar b, .demo-bar .sep{display:none} }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<div class="demo-bar">This is a <b>sample website</b> made to show how your practice could look online — <span id="demoFor"></span></div>
+<div class="demo-bar">Sample website, <span id="demoFor">designed as a preview</span><span class="sep"> · </span><b>your own photos, text and prices go here</b></div>
 
-<header>
+<header id="top">
   <div class="wrap nav">
-    <div class="logo"><div class="logo-mark" id="initials">AK</div><span class="docName">Dr. Ayesha Khan</span></div>
-    <nav class="nav-links">
-      <a href="#services">Services</a><a href="#about">About</a><a href="#how">How booking works</a><a href="#faq">FAQ</a>
+    <a class="brand" href="#top">
+      <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f6f2ea"><path d="M12 21c-5-3.6-8.5-7-8.5-10.6A4.4 4.4 0 0 1 12 8a4.4 4.4 0 0 1 8.5 2.4C20.5 14 17 17.4 12 21z"/></svg></span>
+      <span><b class="nm">Dr. Ayesha Khan</b><small>Clinical Psychologist</small></span>
+    </a>
+    <nav class="links" id="links">
+      <a href="#about">About</a><a href="#help">How I help</a><a href="#first">First session</a><a href="#fees">Fees</a><a href="#faq">FAQ</a>
     </nav>
     <a href="#book" class="btn">Book a session</a>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <span class="eyebrow">Clinical Psychologist · <span class="city">Lahore</span></span>
-      <h1>A calm, private space to <em>feel like yourself</em> again.</h1>
-      <p class="lead">Therapy for anxiety, stress, depression and relationships, in clinic or online. Book your session in under a minute, with no phone calls and no waiting.</p>
-      <div class="hero-actions">
-        <a href="#book" class="btn">Book a session</a>
-        <a href="#" class="btn ghost waLink">Message on WhatsApp</a>
+  <section class="hero" style="padding-top:56px">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><i></i>Accepting new clients · <span class="city">Islamabad</span> &amp; online</span>
+        <h1>Therapy that meets you <em>where you are.</em></h1>
+        <p class="lead">A calm, confidential space to work through anxiety, stress, low mood and relationship difficulties, with evidence-based care in English or Urdu.</p>
+        <div class="cta">
+          <a href="#book" class="btn">Book your first session
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#" class="btn light waLink">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
+            WhatsApp</a>
+        </div>
+        <div class="proof">
+          <div class="g-badge" id="gBadge">
+            <svg width="26" height="26" viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10 10 0 0 1-4.4 6.6v5.5h7.1c4.2-3.8 6.5-9.5 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7A22 22 0 0 0 24 46z"/><path fill="#FBBC05" d="M11.7 28.1a13 13 0 0 1 0-8.2v-5.7H4.4a22 22 0 0 0 0 19.6z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3A22 22 0 0 0 4.4 14.2l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg>
+            <div><b id="gRating">4.9</b> <span class="stars">★★★★★</span><small id="gCount">Google reviews</small></div>
+          </div>
+          <div class="stat"><b>8+ yrs</b><small>clinical practice</small></div>
+          <div class="stat"><b>100%</b><small>confidential</small></div>
+        </div>
       </div>
-      <div class="trust">
-        <div><b>8+ years</b>clinical experience</div>
-        <div><b>1,200+</b>sessions held</div>
-        <div><b>100%</b>confidential</div>
-      </div>
-    </div>
-    <div class="portrait" aria-hidden="true">
-      <div class="tag"><b>Next free slot</b><span id="nextSlot">Today, 5:00 PM</span></div>
-    </div>
-  </div>
-
-  <section id="services">
-    <div class="wrap">
-      <h2>How I can help</h2>
-      <p class="sub">Every plan is built around you. The first session is about listening and understanding what you need.</p>
-      <div class="grid3">
-        <div class="card"><h3>Individual therapy</h3><p>For anxiety, low mood, stress, overthinking and life changes. 50-minute sessions.</p><div class="price">PKR <span class="fee">5,000</span> / session</div></div>
-        <div class="card"><h3>Couples counselling</h3><p>Better communication, rebuilding trust and resolving conflict together.</p><div class="price">PKR <span class="fee2">7,500</span> / session</div></div>
-        <div class="card"><h3>Online sessions</h3><p>Secure video sessions from anywhere in Pakistan or abroad, at the same quality as in-clinic sessions.</p><div class="price">PKR <span class="fee">5,000</span> / session</div></div>
+      <div class="hero-media">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1754037783933-c25ff9f68f87?w=1100&q=80&auto=format&fit=crop" alt="A calm therapy room with an armchair and plants"></div>
+        <div class="float f1"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><small>Next available</small><b id="nextSlot">Tomorrow, 4:00 PM</b></div></div>
+        <div class="float f2"><small>Sessions offered</small><div class="row"><span>In clinic</span><span>Online</span><span>Couples</span></div></div>
       </div>
     </div>
   </section>
 
-  <section id="about" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>Anxiety &amp; panic</span><span>Depression</span><span>Stress &amp; burnout</span><span>Relationships</span><span>Grief</span><span>Self-esteem</span><span>Overthinking</span><span>Family conflict</span>
+    <span>Anxiety &amp; panic</span><span>Depression</span><span>Stress &amp; burnout</span><span>Relationships</span><span>Grief</span><span>Self-esteem</span><span>Overthinking</span><span>Family conflict</span>
+  </div></div>
+
+  <section id="about">
     <div class="wrap about">
-      <div>
-        <h2>About <span class="docName">Dr. Ayesha Khan</span></h2>
-        <p class="sub" style="margin-bottom:14px">Clinical psychologist working with adults and couples, using evidence-based approaches such as CBT in a warm, judgement-free setting.</p>
-        <ul>
-          <li>M.Phil Clinical Psychology</li>
-          <li>Certified CBT practitioner</li>
-          <li>Sessions in English and Urdu</li>
-        </ul>
+      <div class="portrait reveal">
+        <img id="portrait" src="https://images.unsplash.com/photo-1758600587839-56ba05596c69?w=900&q=80&auto=format&fit=crop&crop=faces" alt="Portrait of the psychologist">
+        <div class="sig">“You don’t have to have it all figured out to begin.”</div>
       </div>
-      <div class="card" style="background:var(--brand-2);border:0">
-        <h3>Clinic timings</h3>
-        <p>Monday to Saturday · 11:00 AM to 7:00 PM<br>Sunday · Online sessions only</p>
-        <p style="margin-top:14px"><b class="city">Lahore</b> · Address shared after booking</p>
+      <div class="reveal">
+        <span class="kicker">About</span>
+        <h2>Hi, I’m <span class="nm">Dr. Ayesha Khan</span>.</h2>
+        <p class="sub" style="margin-bottom:0">I work with adults and couples who feel stuck, overwhelmed or disconnected. Sessions are warm and practical: we make sense of what you’re going through, and build skills you can use the same week.</p>
+        <div class="creds">
+          <div class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><div><b>M.Phil Clinical Psychology</b><span>Supervised clinical training</span></div></div>
+          <div class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg><div><b>Certified CBT practitioner</b><span>Evidence-based methods</span></div></div>
+          <div class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg><div><b>English &amp; Urdu</b><span>Whichever feels easier</span></div></div>
+          <div class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Strictly confidential</b><span>Nothing shared without consent</span></div></div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section id="help" style="padding-top:20px">
+    <div class="wrap">
+      <span class="kicker">How I help</span>
+      <h2>Support for what you’re carrying</h2>
+      <p class="sub">Every plan is built around you. These are the areas people most often come to me with.</p>
+      <div class="areas">
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Anxiety &amp; panic</h3><p>Calm a racing mind, understand your triggers and feel steady in your body again.</p></div>
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/></svg></div><h3>Low mood &amp; depression</h3><p>Gently rebuild energy, motivation and a kinder relationship with yourself.</p></div>
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="16.5" cy="9.5" r="2.8"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M15 14.6c2.8-.3 5.6 1.2 6.4 4.9"/></svg></div><h3>Couples &amp; family</h3><p>Communicate without fighting, rebuild trust and handle in-law and family pressure.</p></div>
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Stress &amp; burnout</h3><p>Set boundaries at work and home, sleep better and recover your focus.</p></div>
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><h3>Grief &amp; loss</h3><p>Space to carry loss at your own pace, without being told how to feel.</p></div>
+        <div class="area reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div><h3>Confidence &amp; self-worth</h3><p>Quiet the inner critic and make decisions from a steadier place.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="first" class="journey">
+    <div class="wrap j-grid">
+      <div class="reveal">
+        <span class="kicker">Your first session</span>
+        <h2>Starting is the hardest part. We keep it simple.</h2>
+        <ol class="steps">
+          <li><span class="n">01</span><div><b>Pick a time online</b><span>Choose a day and time that suits you. It takes about a minute, with no phone calls.</span></div></li>
+          <li><span class="n">02</span><div><b>Get a WhatsApp confirmation</b><span>You get payment details, the address or a video link, and a reminder the day before.</span></div></li>
+          <li><span class="n">03</span><div><b>A relaxed first conversation</b><span>We talk about what brought you here and what you want to change. No pressure, no judgement.</span></div></li>
+          <li><span class="n">04</span><div><b>A plan that fits you</b><span>Together we agree how often to meet and what we will work on.</span></div></li>
+        </ol>
+      </div>
+      <div class="j-photo reveal"><img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?w=1100&q=80&auto=format&fit=crop" alt="Two women talking at a table"></div>
     </div>
   </section>
 
   <section id="book">
     <div class="wrap">
-      <h2>Book your session</h2>
-      <p class="sub">Choose a day and time. Your booking is confirmed on WhatsApp, and you get a reminder the day before.</p>
-      <div class="booking">
-        <div id="formSide">
-          <p class="step-label">1 · Pick a day</p>
+      <div class="book reveal">
+        <div style="position:relative;z-index:1">
+          <span class="kicker" style="color:#f2c9ad">Online booking</span>
+          <h2>Book your session</h2>
+          <p class="sub">Choose a day and a time, and your booking is confirmed on WhatsApp.</p>
+          <p class="lbl">1 · Day</p>
           <div class="chips" id="days"></div>
-          <p class="step-label">2 · Pick a time</p>
+          <p class="lbl">2 · Time</p>
           <div class="chips" id="slots"></div>
-          <p class="step-label">3 · Your details</p>
-          <div class="field"><label for="nm">Full name</label><input id="nm" autocomplete="name" placeholder="e.g. Sara Ahmed"></div>
-          <div class="field"><label for="ph">WhatsApp number</label><input id="ph" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></div>
-          <div class="field"><label for="tp">Session type</label>
-            <select id="tp"><option>Individual · In clinic</option><option>Individual · Online</option><option>Couples · In clinic</option></select>
+          <p class="lbl">3 · Your details</p>
+          <div class="fields">
+            <input id="nm" autocomplete="name" placeholder="Full name">
+            <input id="ph" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number">
+            <select id="tp" class="full"><option>Individual · In clinic</option><option>Individual · Online</option><option>Couples · In clinic</option></select>
           </div>
         </div>
-        <div>
-          <div class="summary" id="summary">
-            <p class="step-label">Your booking</p>
-            <div class="row"><span>Day</span><span id="sDay">—</span></div>
-            <div class="row"><span>Time</span><span id="sTime">—</span></div>
-            <div class="row"><span>Session</span><span id="sType">Individual · In clinic</span></div>
-            <div class="row"><span>Fee</span><span id="sFee">—</span></div>
+        <div class="ticket">
+          <div id="summary">
+            <h3>Your booking</h3>
+            <div class="t-row"><span>Day</span><span id="sDay">—</span></div>
+            <div class="t-row"><span>Time</span><span id="sTime">—</span></div>
+            <div class="t-row"><span>Session</span><span id="sType">—</span></div>
+            <div class="t-row" style="border:0"><span>Fee</span><span id="sFee">—</span></div>
             <div class="err" id="err"></div>
-            <button class="btn" style="width:100%" id="confirm">Confirm booking</button>
-            <p style="font-size:13px;color:var(--muted);margin:12px 0 0">Payment details are sent on WhatsApp. Your slot is held for 2 hours.</p>
+            <button class="btn" id="confirm">Confirm booking</button>
+            <p class="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:3px"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your details are private. The slot is held for 2 hours while you pay.</p>
           </div>
-          <div class="summary done" id="done">
-            <div class="tick">✓</div>
-            <h3 style="margin:0 0 6px">Slot reserved!</h3>
-            <p style="color:var(--muted);margin:0 0 16px;font-size:15px">Send the confirmation on WhatsApp to receive payment details.</p>
-            <a class="btn wa" id="waConfirm" target="_blank" rel="noopener">Send on WhatsApp</a>
-            <div class="cal">
-              <b>📅 Doctor's calendar (updated automatically)</b>
-              <div class="ev" id="calEv"></div>
-            </div>
+          <div class="done" id="done">
+            <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></div>
+            <h3>Slot reserved</h3>
+            <p style="color:var(--muted);margin:0 0 18px;font-size:15px">Send the confirmation on WhatsApp to receive the payment details.</p>
+            <a class="btn wa" id="waConfirm" target="_blank" rel="noopener" style="justify-content:center;width:100%">Send on WhatsApp</a>
+            <div class="cal"><small>Doctor’s calendar · added automatically</small><div class="ev" id="calEv"></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="how" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <section id="assistant" style="padding-top:40px">
     <div class="wrap auto">
-      <div>
-        <h2>Booking on WhatsApp, around the clock</h2>
-        <p class="sub">Patients can also book by sending a simple "Hi" on WhatsApp. The assistant replies instantly, even at 2 AM.</p>
-        <ul class="steps">
-          <li><b>Patient sends a message</b><span>The assistant greets them and shows the open slots.</span></li>
-          <li><b>Picks a slot</b><span>The slot is held, and payment details are sent automatically.</span></li>
-          <li><b>Payment confirmed</b><span>The booking goes straight into the doctor's Google Calendar.</span></li>
-          <li><b>Reminders go out</b><span>The patient and the doctor both get a reminder, so fewer people miss their session.</span></li>
-        </ul>
+      <div class="reveal">
+        <span class="kicker">WhatsApp assistant</span>
+        <h2>Book even at 2 AM, on WhatsApp.</h2>
+        <p class="sub">Send a simple “Hi” on WhatsApp. The assistant replies instantly with open slots, holds your time and confirms the booking.</p>
+        <div class="feat">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Instant replies</b><span>No waiting for the clinic to open.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Live calendar</b><span>Only slots that are really free are shown.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b>Reminders</b><span>Sent the day before, so fewer people miss their session.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><b>Payment details</b><span>JazzCash, Easypaisa or bank, sent automatically.</span></div>
+        </div>
       </div>
-      <div>
+      <div class="reveal">
         <div class="phone"><div class="screen">
-          <div class="wa-top"><div class="av" id="waInit">AK</div><div><span class="docName">Dr. Ayesha Khan</span><small>Booking assistant · online</small></div></div>
+          <div class="wa-top"><div class="av" id="waInit">AK</div><div><span class="nm">Dr. Ayesha Khan</span><small>online</small></div></div>
           <div class="chat" id="chat"></div>
         </div></div>
-        <div class="replay"><button class="btn ghost" id="replay">▶ Replay conversation</button></div>
       </div>
     </div>
   </section>
 
-  <section id="faq" class="faq">
+  <section style="padding-top:20px">
     <div class="wrap">
-      <h2>Questions</h2>
-      <p class="sub">Anything else? Just send a message on WhatsApp.</p>
-      <details><summary>Is everything I share confidential?</summary><p>Yes. Everything discussed in session stays private, except in rare cases where someone's safety is at serious risk.</p></details>
-      <details><summary>Can I reschedule?</summary><p>Yes. Reply on WhatsApp at least 12 hours before your session and we will move it at no charge.</p></details>
-      <details><summary>How do online sessions work?</summary><p>You get a secure video link on WhatsApp 15 minutes before the session starts.</p></details>
-      <details><summary>How do I pay?</summary><p>By bank transfer, JazzCash or Easypaisa. The details are sent automatically once you pick a slot.</p></details>
+      <span class="kicker">Kind words</span>
+      <h2>What clients say</h2>
+      <p class="sub">Your real Google reviews appear here once your site goes live.</p>
+      <div class="reviews">
+        <div class="rev reveal"><span class="stars">★★★★★</span><p>“I was nervous before the first session, but it felt like talking to someone who truly listened. Within a few weeks I was sleeping properly again.”</p><div class="who"><i>S</i><div><b>Sana R.</b><small>Individual therapy</small></div><span class="tag">Sample</span></div></div>
+        <div class="rev reveal"><span class="stars">★★★★★</span><p>“We learned how to actually talk to each other instead of arguing. Practical, warm and never judgemental.”</p><div class="who"><i>H</i><div><b>Hamza &amp; Aleena</b><small>Couples counselling</small></div><span class="tag">Sample</span></div></div>
+        <div class="rev reveal"><span class="stars">★★★★★</span><p>“Booking online at night and getting a reply on WhatsApp straight away made it so much easier to finally reach out.”</p><div class="who"><i>U</i><div><b>Usman K.</b><small>Online sessions</small></div><span class="tag">Sample</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees" class="journey">
+    <div class="wrap">
+      <span class="kicker">Fees</span>
+      <h2>Clear, upfront pricing</h2>
+      <p class="sub">No hidden charges. Reschedule free of charge with 12 hours’ notice.</p>
+      <div class="fees">
+        <div class="fee reveal"><h3>Individual</h3><p>In clinic · 50 minutes</p><div class="amt">PKR <span class="fee1">5,000</span></div><ul><li>Anxiety, mood, stress</li><li>Personalised plan</li></ul></div>
+        <div class="fee pop reveal"><h3>Online session</h3><p>Secure video · 50 minutes</p><div class="amt">PKR <span class="fee1">5,000</span></div><ul><li>From anywhere in Pakistan or abroad</li><li>Same care as in clinic</li></ul></div>
+        <div class="fee reveal"><h3>Couples</h3><p>In clinic · 75 minutes</p><div class="amt">PKR <span class="fee2">7,500</span></div><ul><li>Communication &amp; trust</li><li>Family and in-law pressure</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div class="reveal">
+        <span class="kicker">FAQ</span>
+        <h2>Questions, answered</h2>
+        <details open><summary>Is everything I share confidential?</summary><p>Yes. What you share stays between us, except in the rare case that someone’s safety is at serious risk.</p></details>
+        <details><summary>How do online sessions work?</summary><p>You receive a secure video link on WhatsApp 15 minutes before your session. A quiet room and headphones are all you need.</p></details>
+        <details><summary>How many sessions will I need?</summary><p>It depends on what you’re working on. Many people notice a difference within 4 to 6 sessions, and we review progress together.</p></details>
+        <details><summary>How do I pay?</summary><p>By bank transfer, JazzCash or Easypaisa. The details are sent automatically when you pick a slot.</p></details>
+      </div>
+      <div class="visit reveal">
+        <iframe id="map" title="Clinic location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="info">
+          <p><b>Clinic:</b> <span class="area-txt">Islamabad</span></p>
+          <p><b>Hours:</b> Monday to Saturday, 11 AM to 8 PM · Sunday online only</p>
+          <p><b>WhatsApp:</b> <a href="#" class="waLink" id="phoneTxt">+92 300 0000000</a></p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div><b style="color:#fff" class="docName">Dr. Ayesha Khan</b><br>Clinical Psychologist · <span class="city">Lahore</span></div>
-    <div>In an emergency, please contact your nearest hospital.<br>Sample website · names and figures are placeholders.</div>
+    <div class="f-grid">
+      <div><h4 class="nm">Dr. Ayesha Khan</h4><p>Clinical Psychologist · <span class="city">Islamabad</span><br>In-clinic and online therapy for adults and couples.</p></div>
+      <div><h4>Visit</h4><p><a href="#book">Book a session</a><br><a href="#fees">Fees</a><br><a href="#faq">FAQ</a></p></div>
+      <div><h4>In a crisis?</h4><p>If you or someone else is in immediate danger, call <b style="color:#fff">1122</b> or go to the nearest hospital emergency department.</p></div>
+    </div>
+    <div class="f-bottom"><span>© <span id="yr"></span> <span class="nm">Dr. Ayesha Khan</span></span><span>Sample website · photos from Unsplash · reviews and figures are placeholders</span></div>
   </div>
 </footer>
 
-<a href="#" class="float-wa waLink" aria-label="Chat on WhatsApp">💬</a>
+<a href="#" class="float-wa waLink" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
 
 <script>
 (function(){
-  // ---- Personalise with URL params: ?name=Dr.%20Sana%20Malik&city=Karachi&phone=923001234567&fee=6000
+  /* Personalise with the link:
+     ?name=Maliha%20Ahmed&city=Islamabad&area=F-10%20Markaz&phone=923001234567&fee=6000&rating=5.0&reviews=32&g=f
+     g=m switches the portrait to a man. rating/reviews show the real Google rating (hidden if not given). */
   var p = new URLSearchParams(location.search);
+  function clean(v,n){ return (v||'').replace(/[<>]/g,'').trim().slice(0,n); }
   var CFG = {
-    name:  (p.get('name')  || 'Dr. Ayesha Khan').slice(0,60),
-    city:  (p.get('city')  || 'Lahore').slice(0,40),
-    phone: (p.get('phone') || '923000000000').replace(/\D/g,'').slice(0,15),
-    fee:   parseInt((p.get('fee') || '5000').replace(/\D/g,''),10) || 5000
+    name: clean(p.get('name'),60) || 'Dr. Ayesha Khan',
+    city: clean(p.get('city'),40) || 'Islamabad',
+    area: clean(p.get('area'),60),
+    phone: (p.get('phone')||'923000000000').replace(/\D/g,'').slice(0,15),
+    fee: parseInt((p.get('fee')||'5000').replace(/\D/g,''),10) || 5000,
+    rating: clean(p.get('rating'),4),
+    reviews: (p.get('reviews')||'').replace(/\D/g,'').slice(0,6),
+    male: p.get('g') === 'm'
   };
   var fmt = function(n){ return n.toLocaleString('en-PK'); };
   var initials = CFG.name.replace(/^(dr\.?\s*)/i,'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase();}).join('') || 'DR';
-
-  document.querySelectorAll('.docName').forEach(function(el){ el.textContent = CFG.name; });
-  document.querySelectorAll('.city').forEach(function(el){ el.textContent = CFG.city; });
-  document.querySelectorAll('.fee').forEach(function(el){ el.textContent = fmt(CFG.fee); });
-  document.querySelectorAll('.fee2').forEach(function(el){ el.textContent = fmt(Math.round(CFG.fee*1.5)); });
-  document.getElementById('initials').textContent = initials;
+  function setAll(sel, txt){ document.querySelectorAll(sel).forEach(function(el){ el.textContent = txt; }); }
+  setAll('.nm', CFG.name); setAll('.city', CFG.city);
+  setAll('.area-txt', (CFG.area ? CFG.area + ', ' : '') + CFG.city);
+  setAll('.fee1', fmt(CFG.fee)); setAll('.fee2', fmt(Math.round(CFG.fee*1.5/500)*500));
   document.getElementById('waInit').textContent = initials;
   document.getElementById('demoFor').textContent = 'prepared for ' + CFG.name;
+  document.getElementById('yr').textContent = new Date().getFullYear();
   document.title = CFG.name + ' · Clinical Psychologist in ' + CFG.city;
+  if (CFG.male) document.getElementById('portrait').src = 'https://images.unsplash.com/photo-1678656205129-1bfd4a24ee10?w=900&q=80&auto=format&fit=crop&crop=faces';
+  if (CFG.rating){
+    document.getElementById('gRating').textContent = CFG.rating;
+    document.getElementById('gCount').textContent = (CFG.reviews ? CFG.reviews + ' ' : '') + 'Google reviews';
+  } else { document.getElementById('gBadge').style.display = 'none'; }
+  var ph = CFG.phone;
+  document.getElementById('phoneTxt').textContent = ph.length > 10 ? '+' + ph.slice(0,2) + ' ' + ph.slice(2,5) + ' ' + ph.slice(5) : ph;
+  var mapQ = encodeURIComponent(CFG.name + ' ' + (CFG.area || '') + ' ' + CFG.city);
+  document.getElementById('map').src = 'https://www.google.com/maps?q=' + mapQ + '&output=embed';
   var waBase = 'https://wa.me/' + CFG.phone;
   document.querySelectorAll('.waLink').forEach(function(a){
-    a.href = waBase + '?text=' + encodeURIComponent('Hi, I would like to book a session.');
+    a.href = waBase + '?text=' + encodeURIComponent('Assalam o Alaikum, I would like to book a session.');
     a.target = '_blank'; a.rel = 'noopener';
   });
 
-  // ---- Booking widget
-  var DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var TIMES = ['11:00 AM','12:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM'];
-  var state = { day:null, time:null };
-  var daysEl = document.getElementById('days'), slotsEl = document.getElementById('slots');
+  // header shadow + mobile menu
+  var hdr = document.getElementById('top');
+  addEventListener('scroll', function(){ hdr.classList.toggle('scrolled', scrollY > 10); }, {passive:true});
+  var links = document.getElementById('links');
+  document.getElementById('burger').onclick = function(){ links.classList.toggle('open'); };
+  links.querySelectorAll('a').forEach(function(a){ a.onclick = function(){ links.classList.remove('open'); }; });
 
-  function seeded(n){ var x = Math.sin(n)*10000; return x - Math.floor(x); }
-  function taken(d,i){ return seeded(d.getDate()*31 + i*7 + d.getMonth()) < 0.3; }
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
-  var today = new Date();
-  var dates = [];
-  for (var i=0;i<7;i++){ var d = new Date(today); d.setDate(today.getDate()+i); dates.push(d); }
-
-  dates.forEach(function(d,idx){
-    var b = document.createElement('button');
-    b.className = 'chip'; b.type = 'button';
-    b.innerHTML = '<small></small>';
-    b.firstChild.textContent = idx===0 ? 'Today' : DAYS[d.getDay()];
-    b.appendChild(document.createTextNode(d.getDate() + ' ' + MON[d.getMonth()]));
-    b.onclick = function(){ selectDay(idx, b); };
-    daysEl.appendChild(b);
-  });
-
-  function label(d,idx){ return (idx===0?'Today':DAYS[d.getDay()]) + ', ' + d.getDate() + ' ' + MON[d.getMonth()]; }
-
-  function selectDay(idx, btn){
-    state.day = idx; state.time = null;
-    daysEl.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
-    btn.classList.add('on');
-    slotsEl.innerHTML = '';
-    var d = dates[idx];
-    TIMES.forEach(function(t,ti){
-      var s = document.createElement('button');
-      s.className='chip'; s.type='button'; s.textContent = t;
-      var past = idx===0 && (11 + [0,1,3,4,5,6,7][ti]) <= today.getHours();
-      if (taken(d,ti) || past) s.disabled = true;
-      s.onclick = function(){
-        state.time = t;
-        slotsEl.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
-        s.classList.add('on'); update();
-      };
-      slotsEl.appendChild(s);
-    });
-    update();
-  }
-
-  // next free slot badge
-  (function(){
-    for (var di=0; di<dates.length; di++){
-      for (var ti=0; ti<TIMES.length; ti++){
-        var past = di===0 && (11 + [0,1,3,4,5,6,7][ti]) <= today.getHours();
-        if (!taken(dates[di],ti) && !past){
-          document.getElementById('nextSlot').textContent = (di===0?'Today':label(dates[di],di)) + ', ' + TIMES[ti];
-          return;
-        }
-      }
-    }
-  })();
-
-  var tp = document.getElementById('tp');
-  function feeFor(){ return tp.value.indexOf('Couples')===0 ? Math.round(CFG.fee*1.5) : CFG.fee; }
+  // ---- booking
+  var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var TIMES=[['11:00 AM',11],['12:00 PM',12],['2:00 PM',14],['3:00 PM',15],['4:00 PM',16],['5:00 PM',17],['6:00 PM',18],['7:00 PM',19]];
+  var now = new Date(), dates = [];
+  for (var i=0;i<7;i++){ var d=new Date(now); d.setDate(now.getDate()+i); dates.push(d); }
+  function isToday(d){ return d.toDateString()===now.toDateString(); }
+  function isTomorrow(d){ var t=new Date(now); t.setDate(now.getDate()+1); return d.toDateString()===t.toDateString(); }
+  function dayName(d){ return isToday(d)?'Today':isTomorrow(d)?'Tomorrow':DAYS[d.getDay()]; }
+  function label(d){ return dayName(d) + ', ' + d.getDate() + ' ' + MON[d.getMonth()]; }
+  function busy(d,i){ var x=Math.sin(d.getDate()*31+i*7+d.getMonth())*10000; return (x-Math.floor(x)) < 0.32; }
+  function unavailable(d,i){ return busy(d,i) || (isToday(d) && TIMES[i][1] <= now.getHours()) || (d.getDay()===0 && TIMES[i][1] < 14); }
+  var state = {day:null, time:null};
+  var daysEl = document.getElementById('days'), slotsEl = document.getElementById('slots'), tp = document.getElementById('tp');
+  function feeFor(){ return tp.value.indexOf('Couples')===0 ? Math.round(CFG.fee*1.5/500)*500 : CFG.fee; }
   function update(){
-    document.getElementById('sDay').textContent = state.day===null ? '—' : label(dates[state.day], state.day);
+    document.getElementById('sDay').textContent = state.day!==null ? label(dates[state.day]) : '—';
     document.getElementById('sTime').textContent = state.time || '—';
     document.getElementById('sType').textContent = tp.value;
     document.getElementById('sFee').textContent = 'PKR ' + fmt(feeFor());
     document.getElementById('err').textContent = '';
   }
+  dates.forEach(function(d,idx){
+    var b = document.createElement('button'); b.type='button'; b.className='chip';
+    var s = document.createElement('small'); s.textContent = dayName(d); b.appendChild(s);
+    b.appendChild(document.createTextNode(d.getDate() + ' ' + MON[d.getMonth()]));
+    b.onclick = function(){
+      state.day = idx; state.time = null;
+      daysEl.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); }); b.classList.add('on');
+      slotsEl.innerHTML = '';
+      TIMES.forEach(function(t,ti){
+        var c = document.createElement('button'); c.type='button'; c.className='chip'; c.textContent = t[0];
+        c.disabled = unavailable(d,ti);
+        c.onclick = function(){ state.time = t[0]; slotsEl.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');}); c.classList.add('on'); update(); };
+        slotsEl.appendChild(c);
+      });
+      update();
+    };
+    daysEl.appendChild(b);
+  });
   tp.onchange = update;
-  update();
-  // Open on the first day that still has a free slot (late evening, today is full)
-  var dayChips = daysEl.querySelectorAll('.chip');
-  for (var k=0; k<dayChips.length; k++){
-    dayChips[k].click();
-    if (slotsEl.querySelector('.chip:not(:disabled)')) break;
-  }
+  var dc = daysEl.querySelectorAll('.chip');
+  for (var k=0;k<dc.length;k++){ dc[k].click(); if (slotsEl.querySelector('.chip:not(:disabled)')) break; }
+  (function(){ for (var di=0; di<dates.length; di++) for (var ti=0; ti<TIMES.length; ti++) if (!unavailable(dates[di],ti)){ document.getElementById('nextSlot').textContent = dayName(dates[di]) + ', ' + TIMES[ti][0]; return; } })();
 
   document.getElementById('confirm').onclick = function(){
-    var nm = document.getElementById('nm').value.trim();
-    var ph = document.getElementById('ph').value.replace(/\D/g,'');
-    var err = document.getElementById('err');
-    if (state.day===null || !state.time){ err.textContent = 'Please pick a day and a time.'; return; }
+    var nm = document.getElementById('nm').value.trim(), phn = document.getElementById('ph').value.replace(/\D/g,''), err = document.getElementById('err');
+    if (state.day===null || !state.time){ err.textContent = 'Please choose a day and a time.'; return; }
     if (nm.length < 2){ err.textContent = 'Please enter your name.'; return; }
-    if (ph.length < 10){ err.textContent = 'Please enter a valid WhatsApp number.'; return; }
-    var when = label(dates[state.day], state.day) + ' at ' + state.time;
-    var msg = 'Hi! I booked a session.\nName: ' + nm + '\nWhen: ' + when + '\nType: ' + tp.value + '\nFee: PKR ' + fmt(feeFor()) + '\nPlease send the payment details.';
+    if (phn.length < 10){ err.textContent = 'Please enter a valid WhatsApp number.'; return; }
+    var when = label(dates[state.day]) + ' at ' + state.time;
+    var msg = 'Assalam o Alaikum! I booked a session.\nName: ' + nm + '\nWhen: ' + when + '\nType: ' + tp.value + '\nFee: PKR ' + fmt(feeFor()) + '\nPlease send the payment details.';
     document.getElementById('waConfirm').href = waBase + '?text=' + encodeURIComponent(msg);
-    document.getElementById('calEv').textContent = state.time + ' · ' + nm + ' · ' + tp.value;
-    document.getElementById('summary').style.display = 'none';
-    document.getElementById('done').style.display = 'block';
+    document.getElementById('calEv').textContent = label(dates[state.day]) + ' · ' + state.time + ' · ' + nm + ' (' + tp.value + ')';
+    document.getElementById('summary').style.display='none';
+    document.getElementById('done').style.display='block';
   };
 
-  // ---- WhatsApp conversation demo
+  // ---- WhatsApp conversation
   var chat = document.getElementById('chat');
+  var fee = 'PKR ' + fmt(CFG.fee);
   var script = [
     ['out','Assalam o Alaikum, I want to book a session'],
-    ['in','Walaikum Assalam! 😊 Welcome to ' + CFG.name + '\'s clinic.\n\nWhich day suits you?\n1️⃣ Tomorrow\n2️⃣ Thursday\n3️⃣ Saturday'],
+    ['in','Walaikum Assalam! 😊 Thank you for reaching out to ' + CFG.name + '.\n\nWhich day suits you?\n1️⃣ Tomorrow\n2️⃣ Thursday\n3️⃣ Saturday'],
     ['out','1'],
-    ['in','Open slots for tomorrow:\n🕑 2:00 PM\n🕓 4:00 PM\n🕔 5:00 PM\n\nReply with a time.'],
-    ['out','4 pm'],
-    ['in','✅ 4:00 PM tomorrow is held for you for 2 hours.\n\nFee: PKR ' + fmt(CFG.fee) + '\nJazzCash / Bank: (details here)\n\nPlease send a screenshot after paying.'],
+    ['in','Open slots tomorrow:\n🕑 2:00 PM\n🕓 4:00 PM\n🕔 5:00 PM\n\nJust reply with a time.'],
+    ['out','4 pm please'],
+    ['in','✅ Tomorrow at 4:00 PM is held for you.\n\nFee: ' + fee + '\nJazzCash / Easypaisa / Bank details:\n(sent here)\n\nPlease share a screenshot after paying.'],
     ['out','📷 Payment screenshot'],
-    ['in','Thank you! 🎉 Your session is confirmed.\n📅 Tomorrow, 4:00 PM\n📍 ' + CFG.city + ' clinic\n\nYou will get a reminder 2 hours before.']
+    ['in','Thank you! 🎉 Your session is confirmed.\n📅 Tomorrow, 4:00 PM\n📍 ' + CFG.city + '\n\nYou’ll get a reminder 2 hours before. Take care 🌿']
   ];
-  var timer = null;
+  var timer = null, clock = 10*60+12;
+  function stamp(){ clock += 1; var h=Math.floor(clock/60)%24, m=clock%60; return ((h%12)||12) + ':' + (m<10?'0':'') + m + (h<12?' am':' pm'); }
   function play(){
-    clearTimeout(timer); chat.innerHTML = ''; var i = 0;
+    clearTimeout(timer); chat.innerHTML=''; var i=0;
     (function next(){
-      if (i >= script.length) return;
-      var m = document.createElement('div');
-      m.className = 'msg ' + script[i][0];
-      m.textContent = script[i][1];
-      chat.appendChild(m); chat.scrollTop = chat.scrollHeight;
-      i++; timer = setTimeout(next, script[i-1][0]==='in' ? 1600 : 1100);
+      if (i >= script.length){ timer = setTimeout(play, 6000); return; }
+      var item = script[i];
+      function show(){
+        var m = document.createElement('div'); m.className = 'msg ' + item[0]; m.textContent = item[1];
+        var t = document.createElement('time'); t.textContent = stamp() + (item[0]==='out' ? ' ✓✓' : ''); m.appendChild(t);
+        chat.appendChild(m); chat.scrollTop = chat.scrollHeight; i++; timer = setTimeout(next, item[0]==='out' ? 700 : 1500);
+      }
+      if (item[0]==='in'){
+        var ty = document.createElement('div'); ty.className='typing'; ty.innerHTML='<i></i><i></i><i></i>';
+        chat.appendChild(ty); chat.scrollTop = chat.scrollHeight;
+        timer = setTimeout(function(){ ty.remove(); show(); }, 1100);
+      } else show();
     })();
   }
-  document.getElementById('replay').onclick = play;
   var started = false;
-  new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !started){ started = true; play(); } }); }, {threshold:.4}).observe(chat);
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !started){ started = true; play(); } }); }, {threshold:.3}).observe(chat);
 })();
 </script>
 </body>
