@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advocate — Legal Consultation</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#151c2b; --muted:#5d6475;
+    --brand:#1d2a44; --brand-2:#e9ecf3; --gold:#a8843f; --line:#e2e0d8; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  .demo-bar{background:#0d1320;color:#eef0f5;text-align:center;font-size:13px;padding:7px 12px}
+  .demo-bar b{color:#e2c27f}
+  header{position:sticky;top:0;z-index:10;background:var(--brand);color:#fff}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .seal{width:40px;height:40px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-weight:700}
+  .logo b{display:block;font-family:Georgia,serif;font-size:18px;line-height:1.1}
+  .logo small{color:#aeb6c8;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;font-size:15px;color:#c9cfdc}
+  .nav-links a{text-decoration:none;color:inherit}
+  .btn{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:13px 24px;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+  .btn:hover{background:#8f6f33;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;border:1.5px solid #fff;color:#fff}
+  .btn.dark{background:var(--brand)}
+  .btn.wa{background:#1fa855}
+  .hero{background:linear-gradient(135deg,#1d2a44 0%,#26375a 60%,#2d4068 100%);color:#fff;padding:84px 0 92px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:40px;width:420px;height:420px;border:1px solid rgba(168,132,63,.35);border-radius:50%}
+  .hero::before{content:"";position:absolute;right:30px;top:130px;width:240px;height:240px;border:1px solid rgba(168,132,63,.25);border-radius:50%}
+  .eyebrow{color:#e2c27f;letter-spacing:2px;text-transform:uppercase;font-size:13px;font-weight:600}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:50px;line-height:1.1;margin:14px 0 18px;max-width:700px;font-weight:700}
+  .lead{font-size:18px;color:#cdd3e0;max-width:580px}
+  .actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;position:relative;z-index:1}
+  .facts{display:flex;gap:40px;margin-top:44px;flex-wrap:wrap;position:relative;z-index:1}
+  .facts div{border-left:2px solid var(--gold);padding-left:14px;color:#cdd3e0;font-size:14px}
+  .facts b{display:block;color:#fff;font-size:20px;font-family:Georgia,serif}
+  section{padding:76px 0}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:36px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 36px;max-width:620px}
+  .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .area{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;border-top:3px solid var(--gold)}
+  .area h3{margin:0 0 8px;font-size:18px;font-family:Georgia,serif}
+  .area p{margin:0;color:var(--muted);font-size:14.5px}
+  .area ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+  .process{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:n}
+  .pstep{counter-increment:n;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .pstep::before{content:"0" counter(n);font-family:Georgia,serif;font-size:30px;color:var(--gold);display:block;margin-bottom:6px}
+  .pstep b{display:block;margin-bottom:4px}
+  .pstep span{color:var(--muted);font-size:15px}
+  .book{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px}
+  .lbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:18px 0 8px}
+  .lbl:first-child{margin-top:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;cursor:pointer;font-size:14px;font-family:inherit;color:var(--ink);text-align:center}
+  .chip small{display:block;color:var(--muted);font-size:12px}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .chip.on small{color:#c9cfdc}
+  .chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+  input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;margin-bottom:10px}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
+  .summary{background:var(--brand-2);border-radius:16px;padding:22px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #c8cede;font-size:15px}
+  .row span:first-child{color:var(--muted)}
+  .row span:last-child{text-align:right}
+  .err{color:#b23a3a;font-size:14px;min-height:20px;margin:8px 0}
+  .done{display:none;text-align:center}
+  .done .tick{width:60px;height:60px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;font-size:30px;margin:6px auto 12px}
+  .fees{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .fee-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center}
+  .fee-card.pop{border:2px solid var(--gold)}
+  .fee-card .amt{font-family:Georgia,serif;font-size:30px;color:var(--brand);margin:8px 0}
+  .fee-card p{color:var(--muted);font-size:14.5px;margin:0}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  .faq summary{font-weight:600;cursor:pointer}
+  .faq p{color:var(--muted);margin:10px 0 0}
+  .disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
+  footer{background:#0d1320;color:#aeb6c8;padding:40px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .float-wa{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;text-decoration:none;font-size:26px;box-shadow:0 10px 25px -8px rgba(0,0,0,.4);z-index:20}
+  @media (max-width:900px){
+    .areas{grid-template-columns:1fr 1fr}
+    .process,.fees,.book{grid-template-columns:1fr}
+    h1{font-size:36px}
+    .nav-links{display:none}
+  }
+  @media (max-width:560px){ .areas{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">This is a <b>sample website</b> made to show how your practice could look online — <span id="demoFor"></span></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><div class="seal" id="initials">AR</div><div><b class="advName">Ahmed Raza</b><small>Advocate High Court</small></div></div>
+    <nav class="nav-links"><a href="#areas">Practice areas</a><a href="#process">How it works</a><a href="#fees">Fees</a><a href="#faq">FAQ</a></nav>
+    <a href="#book" class="btn">Book consultation</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="advName">Ahmed Raza</span> · Law Chambers · <span class="city">Islamabad</span></div>
+      <h1>Clear legal advice, when you need it most.</h1>
+      <p class="lead">Family, property, civil and criminal matters. Book a private consultation in office or online, and get straightforward guidance on your options.</p>
+      <div class="actions">
+        <a href="#book" class="btn">Book a consultation</a>
+        <a href="#" class="btn ghost waLink">Message on WhatsApp</a>
+      </div>
+      <div class="facts">
+        <div><b>12+ years</b>in practice</div>
+        <div><b>District &amp; High Court</b>appearances</div>
+        <div><b>English &amp; Urdu</b>consultations</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="areas">
+    <div class="wrap">
+      <h2>Practice areas</h2>
+      <p class="sub">Every matter is handled personally, with clear updates at every hearing.</p>
+      <div class="areas">
+        <div class="area"><h3>Family law</h3><p>Sensitive matters handled with discretion.</p><ul><li>Khula &amp; divorce</li><li>Child custody</li><li>Maintenance</li></ul></div>
+        <div class="area"><h3>Property</h3><p>Protect your land and investments.</p><ul><li>Sale deeds &amp; transfers</li><li>Possession disputes</li><li>Inheritance</li></ul></div>
+        <div class="area"><h3>Civil litigation</h3><p>From notice to final decree.</p><ul><li>Recovery suits</li><li>Contract disputes</li><li>Injunctions</li></ul></div>
+        <div class="area"><h3>Criminal defence</h3><p>Prompt action when it matters.</p><ul><li>Bail matters</li><li>FIR quashment</li><li>Trial defence</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">No long phone calls just to get an appointment.</p>
+      <div class="process">
+        <div class="pstep"><b>Book a slot online</b><span>Choose the matter type, office or online, and a time that suits you.</span></div>
+        <div class="pstep"><b>Share a short summary</b><span>A few lines about your matter, so the consultation starts prepared.</span></div>
+        <div class="pstep"><b>Get clear advice</b><span>Your options, the likely timeline and the costs, explained plainly.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <h2>Book a consultation</h2>
+      <p class="sub">Your details stay confidential. Confirmation comes on WhatsApp.</p>
+      <div class="book">
+        <div>
+          <div class="lbl">Matter type</div>
+          <select id="area"><option>Family law</option><option>Property</option><option>Civil litigation</option><option>Criminal defence</option><option>Other / not sure</option></select>
+          <div class="lbl">Consultation</div>
+          <div class="chips" id="modes"></div>
+          <div class="lbl">Day</div>
+          <div class="chips" id="days"></div>
+          <div class="lbl">Time</div>
+          <div class="chips" id="times"></div>
+          <div class="lbl">Your details</div>
+          <input id="nm" placeholder="Full name" autocomplete="name">
+          <input id="ph" placeholder="WhatsApp number" inputmode="tel" autocomplete="tel">
+          <textarea id="brief" placeholder="Briefly describe your matter (optional). Please do not share documents here."></textarea>
+        </div>
+        <div>
+          <div class="summary" id="summary">
+            <div class="lbl">Your booking</div>
+            <div class="row"><span>Matter</span><span id="sArea">—</span></div>
+            <div class="row"><span>Type</span><span id="sMode">—</span></div>
+            <div class="row"><span>When</span><span id="sWhen">—</span></div>
+            <div class="row" style="border-bottom:0"><span>Consultation fee</span><span id="sFee">—</span></div>
+            <div class="err" id="err"></div>
+            <button class="btn dark" style="width:100%" id="confirm">Request consultation</button>
+            <p style="font-size:13px;color:var(--muted);margin:12px 0 0">The chamber confirms on WhatsApp and shares the address or video link.</p>
+          </div>
+          <div class="summary done" id="done">
+            <div class="tick">✓</div>
+            <h3 class="serif" style="margin:0 0 6px">Request received</h3>
+            <p style="color:var(--muted);font-size:15px;margin:0 0 16px" id="doneTxt"></p>
+            <a class="btn wa" id="waConfirm" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <p style="font-size:13px;color:var(--muted);margin:14px 0 0">The booking goes into the chamber's calendar, with a reminder the day before.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>Consultation fees</h2>
+      <p class="sub">Case fees are agreed in writing after the first consultation, with no hidden charges.</p>
+      <div class="fees">
+        <div class="fee-card"><b>Phone call</b><div class="amt">PKR <span class="feeLow">3,000</span></div><p>20 minutes · quick guidance</p></div>
+        <div class="fee-card pop"><b>Office consultation</b><div class="amt">PKR <span class="fee">5,000</span></div><p>45 minutes · documents reviewed</p></div>
+        <div class="fee-card"><b>Online (video)</b><div class="amt">PKR <span class="fee">5,000</span></div><p>45 minutes · from anywhere, overseas Pakistanis welcome</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <p class="sub">Anything else? Send a message on WhatsApp.</p>
+      <details><summary>Is my consultation confidential?</summary><p>Yes. Everything you share is protected by advocate–client privilege.</p></details>
+      <details><summary>Can overseas Pakistanis get help?</summary><p>Yes. Online consultations are available, and many matters such as property and inheritance can proceed through a power of attorney.</p></details>
+      <details><summary>What should I bring?</summary><p>Any documents related to your matter: agreements, notices, FIR copy, property papers, or court orders.</p></details>
+      <details><summary>How are case fees decided?</summary><p>After the first consultation you get a written fee estimate, based on the matter and the expected number of hearings.</p></details>
+      <p class="disclaimer">The information on this website is general and is not legal advice. An advocate–client relationship begins only after a consultation is confirmed.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff" class="advName">Ahmed Raza</b> · Advocate High Court<br><span class="city">Islamabad</span> · Monday to Saturday, 10 AM to 6 PM</div>
+    <div>Sample website · names, figures and fees are placeholders.</div>
+  </div>
+</footer>
+
+<a href="#" class="float-wa waLink" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+(function(){
+  // Personalise: ?name=Ayesha%20Siddiqui&city=Islamabad&phone=923001234567&fee=6000
+  var p = new URLSearchParams(location.search);
+  var CFG = {
+    name:  (p.get('name')  || 'Ahmed Raza').slice(0,60),
+    city:  (p.get('city')  || 'Islamabad').slice(0,40),
+    phone: (p.get('phone') || '923000000000').replace(/\D/g,'').slice(0,15),
+    fee:   parseInt((p.get('fee') || '5000').replace(/\D/g,''),10) || 5000
+  };
+  var fmt = function(n){ return n.toLocaleString('en-PK'); };
+  var initials = CFG.name.replace(/^(adv\.?|advocate|barrister)\s*/i,'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase();}).join('') || 'AD';
+  var feeLow = Math.round(CFG.fee*0.6/500)*500;
+  document.querySelectorAll('.advName').forEach(function(el){ el.textContent = CFG.name; });
+  document.querySelectorAll('.city').forEach(function(el){ el.textContent = CFG.city; });
+  document.querySelectorAll('.fee').forEach(function(el){ el.textContent = fmt(CFG.fee); });
+  document.querySelectorAll('.feeLow').forEach(function(el){ el.textContent = fmt(feeLow); });
+  document.getElementById('initials').textContent = initials;
+  document.getElementById('demoFor').textContent = 'prepared for ' + CFG.name;
+  document.title = CFG.name + ' · Advocate in ' + CFG.city;
+  var waBase = 'https://wa.me/' + CFG.phone;
+  document.querySelectorAll('.waLink').forEach(function(a){
+    a.href = waBase + '?text=' + encodeURIComponent('Assalam o Alaikum, I would like to book a legal consultation.');
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  var state = {mode:null, modeFee:0, day:null, time:null};
+  var area = document.getElementById('area');
+  function chipGroup(el, list, onPick){
+    el.innerHTML = '';
+    list.forEach(function(o){
+      var b = document.createElement('button'); b.type='button'; b.className='chip';
+      if (o.small){ var s=document.createElement('small'); s.textContent=o.small; b.appendChild(s); }
+      b.appendChild(document.createTextNode(o.label));
+      if (o.disabled) b.disabled = true;
+      b.onclick = function(){ el.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); onPick(o.value, o); update(); };
+      el.appendChild(b);
+    });
+  }
+  chipGroup(document.getElementById('modes'), [
+    {label:'In office', value:'In office', fee:CFG.fee},
+    {label:'Online (video)', value:'Online (video)', fee:CFG.fee},
+    {label:'Phone call', value:'Phone call', fee:feeLow}
+  ], function(v,o){ state.mode=v; state.modeFee=o.fee; });
+  document.querySelector('#modes .chip').click();
+
+  var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var TIMES=[['10:00 AM',10],['11:00 AM',11],['12:00 PM',12],['2:30 PM',14],['3:30 PM',15],['4:30 PM',16],['5:30 PM',17]];
+  var now = new Date(), dates=[];
+  for (var i=0; dates.length<6 && i<10; i++){ var d=new Date(now); d.setDate(now.getDate()+i); if (d.getDay()!==0) dates.push(d); } // closed Sundays
+  function isToday(d){ return d.toDateString()===now.toDateString(); }
+  function dl(d){ return (isToday(d)?'Today':DAYS[d.getDay()]) + ', ' + d.getDate() + ' ' + MON[d.getMonth()]; }
+  function busy(d,i){ var x=Math.sin(d.getDate()*13+i*11)*10000; return (x-Math.floor(x)) < 0.3; }
+  function showTimes(d){
+    state.time=null;
+    chipGroup(document.getElementById('times'), TIMES.map(function(t,i){ return {label:t[0], value:t[0], disabled: busy(d,i) || (isToday(d) && t[1] <= now.getHours())}; }), function(v){ state.time=v; });
+  }
+  chipGroup(document.getElementById('days'), dates.map(function(d){ return {label:d.getDate()+' '+MON[d.getMonth()], small:isToday(d)?'Today':DAYS[d.getDay()], value:d}; }), function(d){ state.day=d; showTimes(d); });
+  var dayChips = document.querySelectorAll('#days .chip');
+  for (var k=0; k<dayChips.length; k++){ dayChips[k].click(); if (document.querySelector('#times .chip:not(:disabled)')) break; }
+
+  area.onchange = update;
+  function update(){
+    document.getElementById('sArea').textContent = area.value;
+    document.getElementById('sMode').textContent = state.mode || '—';
+    document.getElementById('sWhen').textContent = state.day && state.time ? dl(state.day) + ', ' + state.time : '—';
+    document.getElementById('sFee').textContent = state.modeFee ? 'PKR ' + fmt(state.modeFee) : '—';
+    document.getElementById('err').textContent = '';
+  }
+  update();
+
+  document.getElementById('confirm').onclick = function(){
+    var nm = document.getElementById('nm').value.trim(), ph = document.getElementById('ph').value.replace(/\D/g,'');
+    var brief = document.getElementById('brief').value.trim().slice(0,400);
+    var err = document.getElementById('err');
+    if (!state.time){ err.textContent = 'Please choose a time.'; return; }
+    if (nm.length<2){ err.textContent = 'Please enter your name.'; return; }
+    if (ph.length<10){ err.textContent = 'Please enter a valid WhatsApp number.'; return; }
+    var when = dl(state.day) + ', ' + state.time;
+    var msg = 'Assalam o Alaikum, consultation request\nName: ' + nm + '\nMatter: ' + area.value + '\nType: ' + state.mode + '\nWhen: ' + when + '\nFee: PKR ' + fmt(state.modeFee) + (brief ? '\nSummary: ' + brief : '');
+    document.getElementById('waConfirm').href = waBase + '?text=' + encodeURIComponent(msg);
+    document.getElementById('doneTxt').textContent = area.value + ' · ' + state.mode + ' · ' + when;
+    document.getElementById('summary').style.display='none';
+    document.getElementById('done').style.display='block';
+  };
+})();
+</script>
+</body>
+</html>

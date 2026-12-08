@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon — Book Your Appointment</title>
+<style>
+  :root{
+    --bg:#fbf6f3; --card:#fff; --ink:#2b1d26; --muted:#76646e;
+    --brand:#7a2e55; --brand-2:#f6e7ee; --gold:#b98a4b; --line:#eedfe4; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .demo-bar{background:var(--ink);color:#fbf6f3;text-align:center;font-size:13px;padding:7px 12px}
+  .demo-bar b{color:#f0c98f}
+  header{position:sticky;top:0;z-index:10;background:rgba(251,246,243,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+  .logo{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:26px;color:var(--muted);font-size:15px}
+  .nav-links a{text-decoration:none;color:inherit}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;border:0;border-radius:999px;padding:14px 26px;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+  .btn:hover{background:#621f43;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+  .btn.wa{background:#1fa855}
+  .hero{position:relative;padding:84px 0 72px;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-120px;top:-80px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#f2d4e1 0,#f6e7ee 45%,transparent 70%);z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:52px;line-height:1.08;margin:14px 0 16px;font-weight:700}
+  h1 i{color:var(--brand)}
+  .lead{font-size:18px;color:var(--muted);max-width:520px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:180px 180px;gap:14px}
+  .tile{border-radius:22px;position:relative;overflow:hidden;color:#fff;font-weight:600;display:flex;align-items:flex-end;padding:14px;font-size:14px}
+  .t1{grid-row:span 2;background:linear-gradient(160deg,#c9799d,#7a2e55)}
+  .t2{background:linear-gradient(160deg,#e8c39b,#b98a4b)}
+  .t3{background:linear-gradient(160deg,#a98aa0,#4d2c40)}
+  .tile::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.35),transparent 45%)}
+  section{padding:72px 0}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:38px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 34px;max-width:600px}
+  .offer{background:var(--brand);color:#fff;border-radius:22px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .offer b{font-size:22px;font-family:Georgia,serif}
+  .offer .btn{background:#fff;color:var(--brand)}
+  /* menu + booking */
+  .book-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+  .cat{margin-bottom:26px}
+  .cat h3{font-size:14px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin:0 0 10px}
+  .svc{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:all .15s;user-select:none}
+  .svc:hover{border-color:var(--brand)}
+  .svc.on{border-color:var(--brand);background:var(--brand-2)}
+  .svc .nm{font-weight:600}
+  .svc .meta{color:var(--muted);font-size:13px}
+  .svc .pr{font-weight:700;color:var(--brand);white-space:nowrap;display:flex;align-items:center;gap:10px}
+  .box{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;color:#fff}
+  .svc.on .box{background:var(--brand);border-color:var(--brand)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;position:sticky;top:88px}
+  .lbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;font-size:13.5px;font-family:inherit;color:var(--ink)}
+  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+  input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;margin-bottom:10px}
+  input:focus{outline:none;border-color:var(--brand)}
+  .picked{font-size:14px;color:var(--muted);min-height:22px}
+  .total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:14px 0;border-top:1px dashed var(--line);margin-top:12px}
+  .err{color:#b23a48;font-size:14px;min-height:20px}
+  .done{display:none;text-align:center}
+  .done .tick{width:60px;height:60px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;font-size:30px;margin:6px auto 12px}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .member{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+  .av{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;color:#fff;font-size:26px;font-weight:700;font-family:Georgia,serif}
+  .member p{margin:2px 0;color:var(--muted);font-size:14px}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rev{background:var(--card);border:1px dashed var(--gold);border-radius:var(--radius);padding:22px;color:var(--muted);font-size:15px}
+  .rev .stars{color:var(--gold);letter-spacing:2px}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  footer{background:var(--ink);color:#d9c9d1;padding:40px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .float-wa{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;text-decoration:none;font-size:26px;box-shadow:0 10px 25px -8px rgba(0,0,0,.4);z-index:20}
+  @media (max-width:880px){
+    .hero-grid,.book-grid{grid-template-columns:1fr}
+    .team,.reviews{grid-template-columns:1fr}
+    h1{font-size:38px}
+    .nav-links{display:none}
+    .panel{position:static}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">This is a <b>sample website</b> made to show how your salon could look online — <span id="demoFor"></span></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo salonName">Glow <span>&amp;</span> Grace</div>
+    <nav class="nav-links"><a href="#menu">Services</a><a href="#team">Team</a><a href="#reviews">Reviews</a></nav>
+    <a href="#menu" class="btn">Book now</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Ladies Salon · <span class="city">Lahore</span></div>
+        <h1>Look your best, <i>without the waiting.</i></h1>
+        <p class="lead">Hair, skin, nails and bridal makeup by an expert team. Pick your services, choose a time and confirm on WhatsApp. It takes 30 seconds.</p>
+        <div class="actions">
+          <a href="#menu" class="btn">Book an appointment</a>
+          <a href="#" class="btn ghost waLink">WhatsApp us</a>
+        </div>
+      </div>
+      <div class="mosaic" aria-hidden="true">
+        <div class="tile t1">Bridal &amp; party makeup</div>
+        <div class="tile t2">Hair styling</div>
+        <div class="tile t3">Skin &amp; facials</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="offer">
+      <div><b>This week: 20% off all facials</b><br>Book online before Sunday.</div>
+      <a href="#menu" class="btn">Claim offer</a>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>Choose your services</h2>
+      <p class="sub">Tap to add services. The total updates as you go, and you pay at the salon.</p>
+      <div class="book-grid">
+        <div id="services"></div>
+        <aside class="panel">
+          <div id="form">
+            <div class="lbl" style="margin-top:0">Selected</div>
+            <div class="picked" id="picked">Nothing selected yet</div>
+            <div class="lbl">Stylist</div>
+            <div class="chips" id="stylists"></div>
+            <div class="lbl">Day</div>
+            <div class="chips" id="days"></div>
+            <div class="lbl">Time</div>
+            <div class="chips" id="times"></div>
+            <div class="lbl">Your details</div>
+            <input id="nm" placeholder="Your name" autocomplete="name">
+            <input id="ph" placeholder="WhatsApp number" inputmode="tel" autocomplete="tel">
+            <div class="total"><span>Total</span><span id="total">PKR 0</span></div>
+            <div class="err" id="err"></div>
+            <button class="btn" style="width:100%" id="confirm">Book appointment</button>
+          </div>
+          <div class="done" id="done">
+            <div class="tick">✓</div>
+            <h3 style="margin:0 0 6px;font-family:Georgia,serif">You're booked!</h3>
+            <p style="color:var(--muted);font-size:15px;margin:0 0 16px" id="doneTxt"></p>
+            <a class="btn wa" id="waConfirm" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+            <p class="note">The salon gets this booking on its calendar, and you get a reminder 3 hours before.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>Meet the team</h2>
+      <p class="sub">Trained professionals who love what they do.</p>
+      <div class="team">
+        <div class="member"><div class="av" style="background:#7a2e55">S</div><b>Sana</b><p>Senior stylist · Bridal</p><p>9 years</p></div>
+        <div class="member"><div class="av" style="background:#b98a4b">H</div><b>Hina</b><p>Skin specialist · Facials</p><p>6 years</p></div>
+        <div class="member"><div class="av" style="background:#4d2c40">M</div><b>Mehwish</b><p>Hair colour &amp; cuts</p><p>5 years</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <h2>What clients say</h2>
+      <p class="sub">Your real Google reviews appear here.</p>
+      <div class="reviews">
+        <div class="rev"><div class="stars">★★★★★</div>Sample review: your customer's words about their experience go here.</div>
+        <div class="rev"><div class="stars">★★★★★</div>Sample review: pulled from your Google Business profile.</div>
+        <div class="rev"><div class="stars">★★★★★</div>Sample review: added once your website goes live.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff" class="salonName">Glow &amp; Grace</b><br>Ladies Salon · <span class="city">Lahore</span> · Open 11 AM to 9 PM, Tuesday to Sunday</div>
+    <div>Sample website · names, prices and team are placeholders.</div>
+  </div>
+</footer>
+
+<a href="#" class="float-wa waLink" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+(function(){
+  // Personalise: ?name=Studio%20Noor&city=Islamabad&phone=923001234567
+  var p = new URLSearchParams(location.search);
+  var CFG = {
+    name:  (p.get('name')  || 'Glow & Grace').slice(0,50),
+    city:  (p.get('city')  || 'Lahore').slice(0,40),
+    phone: (p.get('phone') || '923000000000').replace(/\D/g,'').slice(0,15)
+  };
+  document.querySelectorAll('.salonName').forEach(function(el){ el.textContent = CFG.name; });
+  document.querySelectorAll('.city').forEach(function(el){ el.textContent = CFG.city; });
+  document.getElementById('demoFor').textContent = 'prepared for ' + CFG.name;
+  document.title = CFG.name + ' · Ladies Salon in ' + CFG.city;
+  var waBase = 'https://wa.me/' + CFG.phone;
+  document.querySelectorAll('.waLink').forEach(function(a){
+    a.href = waBase + '?text=' + encodeURIComponent('Hi, I would like to book an appointment.');
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  var fmt = function(n){ return 'PKR ' + n.toLocaleString('en-PK'); };
+
+  var MENU = [
+    {cat:'Hair', items:[['Haircut & blow dry',45,2500],['Hair colour (full)',120,9000],['Keratin treatment',180,18000],['Party hairstyle',60,4000]]},
+    {cat:'Skin', items:[['Signature facial',60,5500],['Whitening / glow facial',75,7000],['Threading (eyebrows + upper lip)',15,500],['Full arms waxing',30,1800]]},
+    {cat:'Nails & hands', items:[['Manicure',40,2000],['Pedicure',50,2500],['Mehndi (both hands)',60,3500]]},
+    {cat:'Makeup', items:[['Party makeup',75,8000],['Bridal makeup (trial included)',180,45000]]}
+  ];
+  var sel = {};
+  var svcEl = document.getElementById('services');
+  MENU.forEach(function(group,gi){
+    var c = document.createElement('div'); c.className = 'cat';
+    var h = document.createElement('h3'); h.textContent = group.cat; c.appendChild(h);
+    group.items.forEach(function(it,ii){
+      var key = gi + '-' + ii;
+      var row = document.createElement('div'); row.className = 'svc'; row.tabIndex = 0; row.setAttribute('role','checkbox'); row.setAttribute('aria-checked','false');
+      var left = document.createElement('div');
+      var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it[0];
+      var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = it[1] + ' min';
+      left.appendChild(nm); left.appendChild(meta);
+      var pr = document.createElement('div'); pr.className = 'pr';
+      pr.appendChild(document.createTextNode(fmt(it[2])));
+      var bx = document.createElement('span'); bx.className = 'box'; bx.textContent = '✓'; pr.appendChild(bx);
+      row.appendChild(left); row.appendChild(pr);
+      function toggle(){
+        if (sel[key]) delete sel[key]; else sel[key] = it;
+        row.classList.toggle('on', !!sel[key]); row.setAttribute('aria-checked', sel[key] ? 'true':'false');
+        refresh();
+      }
+      row.onclick = toggle;
+      row.onkeydown = function(e){ if (e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(); } };
+      c.appendChild(row);
+    });
+    svcEl.appendChild(c);
+  });
+
+  var state = {stylist:'Any', day:null, time:null};
+  function chipGroup(el, list, onPick, preselect){
+    el.innerHTML = '';
+    list.forEach(function(o,i){
+      var b = document.createElement('button'); b.type='button'; b.className='chip'; b.textContent = o.label;
+      if (o.disabled) b.disabled = true;
+      b.onclick = function(){ el.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); onPick(o.value); };
+      el.appendChild(b);
+      if (preselect === i) b.click();
+    });
+  }
+  chipGroup(document.getElementById('stylists'), ['Any','Sana','Hina','Mehwish'].map(function(s){return {label:s,value:s};}), function(v){ state.stylist=v; }, 0);
+
+  var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var TIMES=[['11 AM',11],['12 PM',12],['1 PM',13],['3 PM',15],['4 PM',16],['5 PM',17],['6 PM',18],['7 PM',19],['8 PM',20]];
+  var now = new Date(), dates = [];
+  for (var i=0; dates.length<6 && i<10; i++){ var d=new Date(now); d.setDate(now.getDate()+i); if (d.getDay()!==1) dates.push(d); } // closed Mondays
+  function dl(d){ var t = d.toDateString()===now.toDateString(); return (t?'Today':DAYS[d.getDay()]) + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; }
+  function busy(d,i){ var x=Math.sin(d.getDate()*17+i*5)*10000; return (x-Math.floor(x)) < 0.28; }
+  function showTimes(d){
+    state.time = null;
+    var today = d.toDateString()===now.toDateString();
+    chipGroup(document.getElementById('times'), TIMES.map(function(t,i){ return {label:t[0], value:t[0], disabled: busy(d,i) || (today && t[1] <= now.getHours())}; }), function(v){ state.time=v; });
+  }
+  chipGroup(document.getElementById('days'), dates.map(function(d){return {label:dl(d), value:d};}), function(d){ state.day=d; showTimes(d); });
+  // Open on the first day that still has a free time (late evening, today is full)
+  var dayChips = document.querySelectorAll('#days .chip');
+  for (var k=0; k<dayChips.length; k++){
+    dayChips[k].click();
+    if (document.querySelector('#times .chip:not(:disabled)')) break;
+  }
+
+  function refresh(){
+    var items = Object.keys(sel).map(function(k){return sel[k];});
+    document.getElementById('picked').textContent = items.length ? items.map(function(i){return i[0];}).join(', ') : 'Nothing selected yet';
+    document.getElementById('total').textContent = fmt(items.reduce(function(s,i){return s+i[2];},0));
+    document.getElementById('err').textContent = '';
+  }
+
+  document.getElementById('confirm').onclick = function(){
+    var items = Object.keys(sel).map(function(k){return sel[k];});
+    var nm = document.getElementById('nm').value.trim(), ph = document.getElementById('ph').value.replace(/\D/g,'');
+    var err = document.getElementById('err');
+    if (!items.length){ err.textContent = 'Please choose at least one service.'; return; }
+    if (!state.time){ err.textContent = 'Please choose a time.'; return; }
+    if (nm.length<2){ err.textContent = 'Please enter your name.'; return; }
+    if (ph.length<10){ err.textContent = 'Please enter a valid WhatsApp number.'; return; }
+    var total = items.reduce(function(s,i){return s+i[2];},0);
+    var when = dl(state.day) + ', ' + state.time;
+    var msg = 'Hi! New booking\nName: ' + nm + '\nServices: ' + items.map(function(i){return i[0];}).join(', ') + '\nStylist: ' + state.stylist + '\nWhen: ' + when + '\nTotal: ' + fmt(total);
+    document.getElementById('waConfirm').href = waBase + '?text=' + encodeURIComponent(msg);
+    document.getElementById('doneTxt').textContent = when + ' with ' + (state.stylist==='Any' ? 'our team' : state.stylist) + ' · ' + fmt(total);
+    document.getElementById('form').style.display='none';
+    document.getElementById('done').style.display='block';
+  };
+})();
+</script>
+</body>
+</html>
